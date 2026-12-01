@@ -37,7 +37,7 @@ if (file.exists(".env")) { readRenviron(".env") }else{ warning(".env file not fo
 # You can use your local API (if you execut runme.R)
 # SERVER <- "http://127.0.0.1:8000/mcp"
 # Or you can use my deployed API (or udpate to yours), assuming you provide a Posit Connect viewer API key.
-SERVER <- "https://connect.systems-apps.com/plumbermcp/mcp"
+SERVER <- "https://teach.systems-apps.com/plumbermcp/mcp"
 
 # ── Helper: send one JSON-RPC request ───────────────────────
 

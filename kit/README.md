@@ -1,4 +1,4 @@
-The course book these folders belong to is live at [https://connect.systems-apps.com/dsai/](https://connect.systems-apps.com/dsai/).
+The course book these folders belong to is live at [https://teach.systems-apps.com/dsai/](https://teach.systems-apps.com/dsai/).
 
 # Course kit
 
