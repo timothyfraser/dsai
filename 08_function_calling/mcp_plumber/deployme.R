@@ -53,7 +53,7 @@ rsconnect::deployAPI(
 # {
 #   "mcpServers": {
 #     "r-summarizer": {
-#       "url": "https://connect.systems-apps.com/plumbermcp/mcp",
+#       "url": "https://teach.systems-apps.com/plumbermcp/mcp",
 #       "headers": { "Authorization": "Key YOUR_CONNECT_API_KEY" }
 #     }
 #   }

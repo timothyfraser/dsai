@@ -31,7 +31,7 @@ For example:
 
 ### 🧱 Stage 2: Create Posit Connect API Key
 
-- [ ] An email from connect.systems-apps.com has been sent to you, inviting you to join our Posit Connect server. Please accept the invite. (It probably went to your Spam Folder!)
+- [ ] An email from teach.systems-apps.com has been sent to you, inviting you to join our Posit Connect server. Please accept the invite. (It probably went to your Spam Folder!) Your class will confirm how you sign in to the Teaching server.
 - [ ] Navigate to Your Account's **Manage Your API Keys** page.
 ![](../../docs/images/pc_keys_where.png)
 - [ ] Navigate to API Keys and select **"+ New API Key"**.
@@ -52,10 +52,10 @@ You need to configure two secrets in your GitHub repository for **Posit Connect*
 ![](../../docs/images/pc_github_settings.png)
 - [ ] Click **New repository secret**
 ![](../../docs/images/pc_github_secrets.png)
-- [ ] Create a secret named `CONNECT_SERVER` with the value `https://connect.systems-apps.com`
+- [ ] Create a secret named `CONNECT_SERVER` with the value `https://teach.systems-apps.com`
 ![](../../docs/images/pc_github_secrets_CONNECT_SERVER.png)
 - [ ] Create another secret named `CONNECT_API_KEY` with your **Publisher API key** from Posit Connect. 
-  - (Remember: To get your API key: Log into `connect.systems-apps.com`, go to your account settings, and create a new **Publisher** API key)
+  - (Remember: To get your API key: Log into `teach.systems-apps.com`, go to your account settings, and create a new **Publisher** API key)
 - [ ] At the end, your keys list should look something like this. (I have multiple Repository Secrets; you will have just 2.)
 ![](../../docs/images/pc_keys_list.png)
 
@@ -94,14 +94,14 @@ Choose from:
 - [ ] Check the **Actions** tab in your GitHub repository to see the workflow running. 
    - In the example below, we deployed 4 separate apps via 4 `.yaml` docs. 2 actions succeeded (shinyr and plumber) and 2 actions failed (shinypy and fastapi). 
 ![](../../docs/images/pc_actions_list.png)
-- [ ] Once the workflow completes successfully, log into `connect.systems-apps.com` and verify your application appears in the dashboard
+- [ ] Once the workflow completes successfully, log into `teach.systems-apps.com` and verify your application appears in the dashboard
 ![](../../docs/images/pc_deployed_list.png)
 - [ ] Click on your deployed application to test it. Compare your version to mine at:
 
-  - Shiny Python at: https://connect.systems-apps.com/04_deployment/positconnect/shinypy/
-  - Shiny R at: https://connect.systems-apps.com/04_deployment/positconnect/shinyr/
-  - Plumber at: https://connect.systems-apps.com/04_deployment/positconnect/plumber/
-  - FastAPI at: https://connect.systems-apps.com/04_deployment/positconnect/fastapi/
+  - Shiny Python at: https://teach.systems-apps.com/04_deployment/positconnect/shinypy/
+  - Shiny R at: https://teach.systems-apps.com/04_deployment/positconnect/shinyr/
+  - Plumber at: https://teach.systems-apps.com/04_deployment/positconnect/plumber/
+  - FastAPI at: https://teach.systems-apps.com/04_deployment/positconnect/fastapi/
 
 
 For further customization, try the following:
