@@ -41,5 +41,6 @@ Every file starts with a comment that names its module. Read that comment and th
 | `module-21/` | Module 21: APIs that sleep: scale to zero. Checks: scale-to-zero checks against a pretend host (cold start, cache route, cost estimate), plus a decision file check. |
 | `module-22/` | Module 22: Data architecture: where each piece of data lives. Checks: architecture, contract, dictionary, lineage and no-keys checks on a worked example team folder. |
 | `module-23/` | Module 23: Finale. Checks: finale checks on the saved example, plus a decision file check. |
+| `lab-06/` | Graded lab 6: a spoken note becomes a work order, offline, with a page (Module 12 with Module 18's audio pipeline). Checks: one `check.py` that runs Module 18's audio checks and Module 12's page checks on a team's lab folder, plus the lab's own checks on its drafts, confirmation and page, with a passing and a failing example in stub mode. |
 
 Every module has a kit folder. A module whose folder holds only a decision check has no run-it-yourself lab script; the check reads your `DECISION.md`.
