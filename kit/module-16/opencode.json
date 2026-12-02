@@ -13,12 +13,13 @@
     },
     "ollama": {
       "npm": "@ai-sdk/openai-compatible",
-      "name": "Ollama, local (optional step up for a 16 GB laptop)",
+      "name": "Ollama, local",
       "options": {
         "baseURL": "http://127.0.0.1:11434/v1",
         "timeout": 1200000
       },
       "models": {
+        "granite4:3b": { "name": "Granite 4 3B (the course's local model, fits an 8 GB laptop)" },
         "ministral-3:8b-32k": { "name": "Ministral 3 8B, 32k context (optional step up for a 16 GB laptop)" }
       }
     }
