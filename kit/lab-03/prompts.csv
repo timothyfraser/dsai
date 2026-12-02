@@ -1,0 +1,11 @@
+prompt_id,job,prompt
+P01,summarise,"Summarise this reading in one sentence: station S-03, 21.4 C, humidity 55 percent, battery 3.9 V."
+P02,summarise,"Summarise this log line in one sentence: pump P-2 started at 06:10, stopped at 06:42, flow 12 litres a minute."
+P03,classify,"Is this reading normal or a fault? Answer one word. Soil moisture 0 percent at 09:00, 41 percent at 08:50."
+P04,classify,"Is this message a question, a complaint or a thank-you? Answer one word. 'The gate sensor stopped again.'"
+P05,extract,"Return the station id and the temperature as JSON: 'S-11 reported 18.2 C at noon.'"
+P06,extract,"Return the date and the count as JSON: 'On 2027-03-04 the trap counted 17 moths.'"
+P07,explain,"In two sentences, explain to a farmer why a sensor battery reads lower on cold mornings."
+P08,explain,"In two sentences, explain what a cold start is for a small computer that sleeps."
+P09,decide,"A board sleeps to save power and takes time to wake. Should it answer a gate alarm or a daily report? One sentence."
+P10,decide,"Rank these by how fast they must answer: frost alarm, weekly summary, pump fault. One line."

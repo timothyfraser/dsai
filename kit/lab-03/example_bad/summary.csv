@@ -1,0 +1,7 @@
+machine,cold,first_word_s,words_per_s,memory_gb
+laptop-a,FALSE,0.25,30.0,3.11
+laptop-a,TRUE,5.52,29.94,3.11
+laptop-b,FALSE,0.25,29.59,3.1
+laptop-b,TRUE,5.99,31.13,3.09
+pi5-class,FALSE,1.86,4.5,3.1
+pi5-class,TRUE,25.01,4.38,3.12
