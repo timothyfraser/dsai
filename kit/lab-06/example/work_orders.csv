@@ -1,0 +1,4 @@
+recorded_at,audio_file,transcript,asset,location,problem,priority,safety_hazard,action_requested,status
+2027-03-10T09:12:04,note_clear.wav,"Pump three at the north lift station is leaking oil from the seal. High priority, send a mechanic.",Pump 3,North lift station,Oil is leaking from the pump seal,high,True,Send a mechanic to replace the seal,draft
+2027-03-10T09:15:40,note_noisy.wav,"Blower two at the aeration basin is rattling. Medium. Have someone check the bearing this week.",Blower 2,Aeration basin,The blower rattles at full speed,medium,False,Check the bearing this week,draft
+2027-03-10T09:19:22,note_omitted.wav,"The intake screen is clogged with leaves. Low priority, clear it on the next round.",Intake screen,not stated,The screen is clogged with leaves,low,False,Clear the screen on the next round,draft

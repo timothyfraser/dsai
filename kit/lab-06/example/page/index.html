@@ -1,0 +1,72 @@
+<!doctype html>
+<!-- The example page: it reads the drafts from work_orders.csv and has one Confirm button.
+     Serve the lab folder locally (python3 -m http.server) and open /page/. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Draft work orders</title>
+</head>
+<body>
+  <main>
+    <h1>Draft work orders</h1>
+    <p id="state" data-state="loading">Loading drafts...</p>
+    <ul id="drafts"></ul>
+    <label>Your name <input id="who" autocomplete="name"></label>
+    <a id="save" download="confirmations.csv" hidden>Save confirmations.csv</a>
+  </main>
+  <script>
+    // Read the drafts from the CSV the pipeline filed. No row is written into this page.
+    const confirmed = [];
+    function parse(text) {
+      const rows = [];
+      let row = [], cell = "", quoted = false;
+      for (const ch of text) {
+        if (quoted) { if (ch === '"') quoted = false; else cell += ch; }
+        else if (ch === '"') quoted = true;
+        else if (ch === ",") { row.push(cell); cell = ""; }
+        else if (ch === "\n") { row.push(cell); rows.push(row); row = []; cell = ""; }
+        else if (ch !== "\r") cell += ch;
+      }
+      if (cell || row.length) { row.push(cell); rows.push(row); }
+      const [head, ...body] = rows;
+      return body.map(r => Object.fromEntries(head.map((h, i) => [h, r[i]])));
+    }
+    function confirm(draft) {
+      const who = document.getElementById("who").value.trim();
+      if (!who) { alert("Type your name first."); return; }
+      confirmed.push([draft.audio_file, who, new Date().toISOString(), "confirmed"]);
+      const csv = "audio_file,confirmed_by,confirmed_at,status\n" + confirmed.map(r => r.join(",")).join("\n") + "\n";
+      const save = document.getElementById("save");
+      save.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
+      save.hidden = false;
+      document.querySelector(`[data-file="${draft.audio_file}"] .flag`).textContent = "confirmed by " + who;
+    }
+    fetch("../work_orders.csv")
+      .then(r => r.text())
+      .then(text => {
+        const drafts = parse(text);
+        const list = document.getElementById("drafts");
+        for (const d of drafts) {
+          const li = document.createElement("li");
+          li.dataset.file = d.audio_file;
+          li.innerHTML = `<strong></strong> <span class="where"></span> <em class="flag">draft</em>
+            <p class="what"></p> <button type="button">Confirm</button>`;
+          li.querySelector("strong").textContent = d.asset + " (" + d.priority + ")";
+          li.querySelector(".where").textContent = d.location;
+          li.querySelector(".what").textContent = d.problem + ". " + d.action_requested + ".";
+          li.querySelector("button").addEventListener("click", () => confirm(d));
+          list.appendChild(li);
+        }
+        const state = document.getElementById("state");
+        state.dataset.state = drafts.length ? "success" : "empty";
+        state.textContent = drafts.length ? drafts.length + " drafts" : "No drafts yet.";
+      })
+      .catch(() => {
+        const state = document.getElementById("state");
+        state.dataset.state = "error";
+        state.textContent = "Could not read work_orders.csv.";
+      });
+  </script>
+</body>
+</html>
