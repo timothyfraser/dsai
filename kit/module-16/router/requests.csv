@@ -1,0 +1,31 @@
+id,steps,prompt,key,unit,tolerance
+1,1,"Convert 10 kilometres to miles. Reply as JSON: {""value"": number, ""unit"": ""mi""}.",6.21371,mi,0.01
+2,1,"Convert 26.2 miles to kilometres. Reply as JSON: {""value"": number, ""unit"": ""km""}.",42.164813,km,0.01
+3,1,"Convert 150 pounds to kilograms. Reply as JSON: {""value"": number, ""unit"": ""kg""}.",68.038855,kg,0.01
+4,1,"Convert 12 inches to centimetres. Reply as JSON: {""value"": number, ""unit"": ""cm""}.",30.48,cm,0.01
+5,1,"Convert 30 feet to metres. Reply as JSON: {""value"": number, ""unit"": ""m""}.",9.144,m,0.01
+6,1,"Convert 5 US gallons to litres. Reply as JSON: {""value"": number, ""unit"": ""L""}.",18.927059,L,0.01
+7,1,"Convert 35 psi to kilopascals. Reply as JSON: {""value"": number, ""unit"": ""kPa""}.",241.316495,kPa,0.01
+8,1,"Convert 100 degrees Celsius to degrees Fahrenheit. Reply as JSON: {""value"": number, ""unit"": ""F""}.",212.0,F,0.01
+9,1,"Convert 2 kilowatt-hours to megajoules. Reply as JSON: {""value"": number, ""unit"": ""MJ""}.",7.2,MJ,0.01
+10,1,"Convert 200 horsepower to kilowatts. Reply as JSON: {""value"": number, ""unit"": ""kW""}.",149.14,kW,0.01
+11,1,"Convert 3 kilograms to pounds. Reply as JSON: {""value"": number, ""unit"": ""lb""}.",6.613868,lb,0.01
+12,1,"Convert 500 metres to feet. Reply as JSON: {""value"": number, ""unit"": ""ft""}.",1640.419948,ft,0.01
+13,1,"Convert 40 litres to US gallons. Reply as JSON: {""value"": number, ""unit"": ""gal""}.",10.566882,gal,0.01
+14,1,"Convert 300 kelvin to degrees Celsius. Reply as JSON: {""value"": number, ""unit"": ""C""}.",26.85,C,0.01
+15,1,"Convert 101.325 kilopascals to psi. Reply as JSON: {""value"": number, ""unit"": ""psi""}.",14.695949,psi,0.01
+16,1,"Convert 72 degrees Fahrenheit to degrees Celsius. Reply as JSON: {""value"": number, ""unit"": ""C""}.",22.222222,C,0.01
+17,1,"Convert 1 mile to feet. Reply as JSON: {""value"": number, ""unit"": ""ft""}.",5280.0,ft,0.01
+18,1,"Convert 250 grams to ounces. Reply as JSON: {""value"": number, ""unit"": ""oz""}.",8.81849,oz,0.01
+19,1,"Convert 8 hours to seconds. Reply as JSON: {""value"": number, ""unit"": ""s""}.",28800.0,s,0.01
+20,1,"Convert 1500 watts to horsepower. Reply as JSON: {""value"": number, ""unit"": ""hp""}.",2.011533,hp,0.01
+21,3,"Convert 60 miles per hour to metres per second: miles to metres, hours to seconds, then divide. Reply as JSON: {""value"": number, ""unit"": ""m/s""}.",26.8224,m/s,0.01
+22,3,"Convert 50 psi to kilopascals, then to bar (100 kPa per bar), then to atmospheres (1.01325 bar per atm). Reply as JSON: {""value"": number, ""unit"": ""atm""}.",3.402298,atm,0.01
+23,3,"A pump moves 20 US gallons per minute. Convert to litres per minute, then litres per second, then cubic metres per hour. Reply as JSON: {""value"": number, ""unit"": ""m3/h""}.",4.542494,m3/h,0.01
+24,3,"Convert 98.6 degrees Fahrenheit to Celsius, then to kelvin, then to degrees Rankine (kelvin times 1.8). Reply as JSON: {""value"": number, ""unit"": ""R""}.",558.27,R,0.01
+25,3,"A car uses 8 litres per 100 km. Convert to US gallons per 100 km, then gallons per 100 miles, then miles per gallon. Reply as JSON: {""value"": number, ""unit"": ""mpg""}.",29.401823,mpg,0.01
+26,3,"Convert 2 cubic feet to cubic inches, then cubic centimetres, then litres. Reply as JSON: {""value"": number, ""unit"": ""L""}.",56.633693,L,0.01
+27,3,"A motor draws 5 kW for 3 hours. Convert the energy to kWh, then megajoules, then BTU (1055.06 J per BTU). Reply as JSON: {""value"": number, ""unit"": ""BTU""}.",51181.923303,BTU,0.01
+28,3,"Convert 1 light-nanosecond: 0.299792458 metres, to centimetres, then inches, then feet. Reply as JSON: {""value"": number, ""unit"": ""ft""}.",0.983571,ft,0.01
+29,3,"Convert 12 knots to km per hour (1.852 km per nautical mile), then metres per second, then feet per second. Reply as JSON: {""value"": number, ""unit"": ""ft/s""}.",20.253718,ft/s,0.01
+30,3,"Convert 5 tonnes to kilograms, then pounds, then short tons (2000 pounds each). Reply as JSON: {""value"": number, ""unit"": ""short ton""}.",5.511557,short ton,0.01
