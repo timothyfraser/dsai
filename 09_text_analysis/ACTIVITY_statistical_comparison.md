@@ -50,7 +50,7 @@ Learn to use t-test and ANOVA to compare quality control scores across different
 
 ---
 
-![](../docs/prep/icons.png)
+![](../docs/images/icons.png)
 
 ---
 

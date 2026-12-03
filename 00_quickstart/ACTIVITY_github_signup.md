@@ -18,7 +18,7 @@ Follow the steps below to get your GitHub account ready for use in this course.
 - [ ] Choose a professional username — ideally your real name or something recognizable.
 (Example: My GitHub ID is github.com/timothyfraser)
 
-![Github Signup](../images/github_signup.png)
+![Github Signup](../docs/images/github_signup.png)
 
 ### 🧱 Stage 2: Customize Your Profile
 
@@ -28,7 +28,7 @@ Follow the steps below to get your GitHub account ready for use in this course.
     - [ ] Set your name to your professional name. For example, mine is **Timothy Fraser, PhD.**
     - [ ] Set your profile picture to something recognizable - either your **professional headshot** or a **cute animal**, or *something*. Do NOT keep the default Github profile pictures - millions of users use it. Having a distinctive photo will help a lot. 
     
-![Github Profile](../images/github_profile.png)
+![Github Profile](../docs/images/github_profile.png)
 
 
 ## 📤 To Submit (Important)!

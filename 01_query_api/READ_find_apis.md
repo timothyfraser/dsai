@@ -89,9 +89,9 @@ Find more at this helpful Github repository: [public-apis/public-apis](https://g
 
 - [**OpenEI API**](https://apps.openei.org/services/): Access complex utility rate structure information (across all sectors) for most U.S. utility companies from the National Utility Rate Database. This information is collected and quality controlled on a continual basis by Illinois State University on behalf of DOE and housed within the OpenEI.org platform.
 
-- [**PVWatts API**](https://developer.nrel.gov/docs/solar/pvwatts/v6/): Energy production projections for photovoltaic energy systems based on system location and data. Produced by the National Renewable Energy Labs (NREL). **Register for API Key.**
+- [**PVWatts API**](https://developer.nlr.gov/docs/solar/pvwatts/v6/): Energy production projections for photovoltaic energy systems based on system location and data. Produced by the National Renewable Energy Labs (NREL). **Register for API Key.**
 
-- [**UK National Grid API**](https://data.nationalgrideso.com/): Open data from Great Britain's Electricity System Operator	
+- [**UK National Grid API**](https://www.neso.energy/data-portal): Open data from Great Britain's Electricity System Operator	
 
 - [**Carbon Intensity API**](https://carbon-intensity.github.io/api-definitions/#carbon-intensity-api-v2-0-0): Official Carbon Intensity API for Great Britain developed by National Energy System Operator (NESO). The API provides an indicative trend of regional carbon intensity of the electricity system in Great Britain (GB) up to 2 days ahead of real-time.
 

@@ -31,7 +31,7 @@ For example:
 
 ### 🧱 Stage 2: Create Posit Connect API Key
 
-- [ ] An email from teach.systems-apps.com has been sent to you, inviting you to join our Posit Connect server. Please accept the invite. (It probably went to your Spam Folder!) Your class will confirm how you sign in to the Teaching server.
+- [ ] Sign in to our Posit Connect server at [teach.systems-apps.com](https://teach.systems-apps.com/home/). Select **Sign in** and pick your Cornell Google account. There is no sign-up form: your instructor adds you to the list. Not on the list yet? Email your instructor.
 - [ ] Navigate to Your Account's **Manage Your API Keys** page.
 ![](../../docs/images/pc_keys_where.png)
 - [ ] Navigate to API Keys and select **"+ New API Key"**.
@@ -106,7 +106,7 @@ Choose from:
 
 For further customization, try the following:
 
-- [ ] Customize who can see your app. As a starting point, **Specific users or groups** is the most secure option. You can add your group members here! Note: This Posit Connect license does not allow for sharing apps publicly without login (but that may change in a few weeks. TBD.)
+- [ ] Customize who can see your app. As a starting point, **Specific users or groups** is the most secure option. You can add your group members here!
 ![](../../docs/images/pc_deployed_access.png)
 - [ ] Customize your Environmental Variables under the **Settings >> Vars** tab. For example, you might need to add private secrets like the **OPENAI_API_KEY** or other API keys your app relies on.
 ![](../../docs/images/pc_deployed_env.png)

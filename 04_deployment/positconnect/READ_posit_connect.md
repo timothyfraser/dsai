@@ -14,10 +14,10 @@
 
 ## 👥 User Management
 
-Students are added to the **Posit Connect** server for our Cornell Systems Engineering Program at `teach.systems-apps.com` by their **netid** (Cornell network ID). Your class will confirm how you sign in to the Teaching server. Here's how it works:
+Students are added to the **Posit Connect** server for our Cornell Systems Engineering Program at `teach.systems-apps.com` by their **netid** (Cornell network ID). Here's how it works:
 
-1. **Invitation**: You receive an email invitation to join the server. (**CHECK YOUR SPAM FOLDER!**)
-2. **Password Setup**: You'll be prompted to set your password when you first access the server
+1. **Invitation**: Your instructor adds you to the server's list. There is no sign-up form. Not on the list yet? Email your instructor.
+2. **Sign in**: Go to [teach.systems-apps.com](https://teach.systems-apps.com/home/), select **Sign in**, and pick your Cornell Google account
 3. **Roles**: You can be assigned one of two roles:
    - **Viewer**: Can view and interact with deployed applications
    - **Publisher**: Can deploy new applications and update existing ones
