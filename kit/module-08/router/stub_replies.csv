@@ -1,0 +1,168 @@
+# granite4:3b rows are LIVE: what the model really said and how long it took on one laptop without a graphics chip in use on 2026-12-03. FAKE DATA: the gemini-flash-lite-latest rows were written by hand from the answer key and their times and tokens are made up.
+model,id,source,seconds,tokens_in,tokens_out,reply
+gemini-flash-lite-latest,1,fake,1.0,126,15,ANSWER: 4417
+gemini-flash-lite-latest,2,fake,1.0,193,15,ANSWER: 12:55 am
+gemini-flash-lite-latest,3,fake,1.0,115,15,ANSWER: 3.6 V
+gemini-flash-lite-latest,4,fake,1.0,103,15,ANSWER: 3 years
+gemini-flash-lite-latest,5,fake,1.0,102,15,ANSWER: 6
+gemini-flash-lite-latest,6,fake,1.0,116,25,ANSWER: North Tank | PV-2210 | 14 May
+gemini-flash-lite-latest,7,fake,1.0,110,25,ANSWER: 17 | 41.2 | WARN
+gemini-flash-lite-latest,8,fake,1.0,151,25,"ANSWER: 88213, 88240"
+gemini-flash-lite-latest,9,fake,1.0,106,25,ANSWER: Priya=Tuesday; Marcus=Friday
+gemini-flash-lite-latest,10,fake,1.0,104,25,ANSWER: Ithaca | NY | 14853
+gemini-flash-lite-latest,11,fake,1.0,72,40,ANSWER: df.groupby('station')['wait_min'].mean()
+gemini-flash-lite-latest,12,fake,1.0,73,40,"ANSWER: SELECT site, COUNT(*) AS n FROM alarms GROUP BY site ORDER BY n DESC"
+gemini-flash-lite-latest,13,fake,1.0,74,40,ANSWER: readings %>% filter(temp_c > 40) %>% arrange(desc(temp_c))
+gemini-flash-lite-latest,14,fake,1.0,69,40,ANSWER: find data -name '*.csv' -size +10M
+gemini-flash-lite-latest,15,fake,1.0,65,40,ANSWER: ^\d{5}(-\d{4})?$
+gemini-flash-lite-latest,16,fake,2.0,87,120,"The pump runs 400 hours, then is down 10 hours. 400 / 410 = 0.9756.
+
+ANSWER: 97.6"
+gemini-flash-lite-latest,17,fake,2.0,108,120,"The weakest part gains most. Two 90 percent parts give 1 - 0.1 x 0.1 = 0.99. Then 0.95 x 0.99 x 0.98 = 0.9217.
+
+ANSWER: 92.2"
+gemini-flash-lite-latest,18,fake,2.0,105,120,"A ends on day 3. B ends on day 8 and C on day 5. D runs from day 8 to day 12. E runs from day 5 to day 11. The last one ends on day 12.
+
+ANSWER: 12"
+gemini-flash-lite-latest,19,fake,2.0,90,120,"Both leave together every 36 minutes, the lowest common multiple of 12 and 18. That is 8:00, 8:36 and 9:12. The first one after 8:50 is 9:12.
+
+ANSWER: 9:12"
+gemini-flash-lite-latest,20,fake,2.0,87,120,"The patients need 42 x 15 = 630 minutes. Two nurses have 2 x 360 = 720 minutes. 630 / 720 = 0.875.
+
+ANSWER: 87.5"
+granite4:3b,1,live,9.88,126,25,"You should call the pharmacist at extension 4417 if you encounter a bad reading. 
+
+ANSWER: 4417"
+granite4:3b,2,live,14.25,193,35,The last Route 10 bus leaves campus at 12:55 am on Friday and Saturday nights. ANSWER: 12:55 am on Friday and Saturday nights.
+granite4:3b,3,live,10.0,115,24,"The highest supply voltage for normal use is 3.6 V. 
+
+ANSWER: 3.6 V"
+granite4:3b,4,live,8.39,103,21,Signed consent forms are kept for 3 years after the study closes. ANSWER: 3 years
+granite4:3b,5,live,20.47,102,80,"The information provided indicates that the pump room has a maximum occupancy of 6 people. However, there are additional rules to consider: the ""Two-person rule"" applies when the cover is off, and it's also advised to wear ear protection above 85 dB. Therefore, the number of people allowed in the pump room at once can vary based on these conditions. 
+
+ANSWER: 6"
+granite4:3b,6,live,13.35,116,35,"Site: North Tank, Part Number: PV-2210, Date Needed: 14 May
+
+ANSWER: North Tank, PV-2210, 14 May"
+granite4:3b,7,live,11.66,110,32,"17|41.2|WARN|3.31|-88
+
+ANSWER: 17|41.2|WARN|3.31|-88"
+granite4:3b,8,live,11.56,151,26,"88213, 88240, 5512
+
+ANSWER: 88213, 88240, 5512"
+granite4:3b,9,live,11.36,106,31,Priya=Tuesday;Marcus=Friday;Dana=Monday; ANSWER: Priya=Tuesday;Marcus=Friday;Dana=Monday
+granite4:3b,10,live,12.38,104,34,"The city is Ithaca, the state is NY, and the ZIP code is 14853.
+
+ANSWER: Ithaca, NY, 14853"
+granite4:3b,11,live,10.33,72,30,"mean_wait = df.groupby('station')['wait_min'].mean()
+
+ANSWER: mean_wait = df.groupby('station')['wait_min'].mean()"
+granite4:3b,12,live,12.48,73,42,"SELECT site, COUNT(*) AS alarm_count FROM alarms GROUP BY site ORDER BY alarm_count DESC;
+
+ANSWER: SELECT site, COUNT(*) AS alarm_count FROM alarms GROUP BY site ORDER BY alarm_count DESC;"
+granite4:3b,13,live,12.18,74,40,"```R
+df %>% filter(temp_c > 40) %>% arrange(desc(temp_c))
+```
+
+ANSWER: filter(temp_c > 40) %>% arrange(desc(temp_c))"
+granite4:3b,14,live,26.39,69,118,"To find every .csv file larger than 10 MB under the folder ""data"", you can use the following shell command:
+
+```bash
+find data -type f -name ""*.csv"" -size +10M
+```
+
+This command uses the `find` utility to search for files (`-type f`) with the name pattern `*.csv` (`-name ""*.csv""`) that are larger than 10 MB (`-size +10M`) within the specified directory ""data"".
+
+ANSWER: find data -type f -name ""*.csv"" -size +10M"
+granite4:3b,15,live,16.9,65,71,"The regular expression that matches a US ZIP code, with or without the four-digit ending, is:
+
+^\d{5}(-\d{4})?$
+
+This expression will match a five-digit ZIP code, optionally followed by a hyphen and another four digits.
+
+ANSWER: ^\d{5}(-\d{4})?$"
+granite4:3b,16,live,46.94,87,190,"To calculate the percentage of time the pump is working, we first need to determine the total time it spends working and the total time it spends in repair.
+
+The pump runs for 400 hours and fails once every 400 hours. This means it fails once every 400 hours of operation. Each repair takes 10 hours. Therefore, the total time the pump is not working (in repair) is 10 hours per failure.
+
+The percentage of time the pump is not working is calculated as follows:
+
+(Repair Time / Total Time) * 100 = (10 / 400) * 100 = 2.5%
+
+Therefore, the percentage of time the pump is not working is 2.5%.
+
+The percentage of time the pump is working is:
+
+100% - 2.5% = 97.5%
+
+So, the pump is working 97.5% of the time.
+
+ANSWER: 97.5"
+granite4:3b,17,live,59.15,108,295,"To calculate the best system reliability with one backup, we need to consider the probability of the system working when one part fails. 
+
+1. Calculate the probability of the system working when each part fails:
+   - If the first part fails, the system works 95% of the time, so the probability of the backup working is 95%.
+   - If the second part fails, the system works 90% of the time, so the probability of the backup working is 90%.
+   - If the third part fails, the system works 98% of the time, so the probability of the backup working is 98%.
+
+2. Calculate the overall reliability of the system when each part fails:
+   - The system will work if the backup of the first part fails, which is 95% * 90% * 98% = 83.7%.
+   - The system will work if the backup of the second part fails, which is 95% * 95% * 98% = 88.3%.
+   - The system will work if the backup of the third part fails, which is 95% * 90% * 98% = 83.7%.
+
+3. The best system reliability is the highest probability from the above calculations, which is 88.3%.
+
+Therefore, the best system reliability we can reach with one backup is 88.3%.
+
+ANSWER: 88.3"
+granite4:3b,18,live,45.68,105,226,"To determine the shortest time to finish everything, we need to consider the dependencies between tasks:
+
+1. Task A takes 3 days.
+2. Tasks B and C start after A is completed, so they can run in parallel. Task B takes 5 days, and Task C takes 2 days.
+3. Task D takes 4 days and needs both B and C to be completed.
+4. Task E takes 6 days and needs C to be completed.
+
+Let's break it down:
+
+- A finishes in 3 days.
+- B and C start after A, so they begin on day 4. B finishes on day 9 (3 + 5), and C finishes on day 6 (3 + 2).
+- D starts after both B and C are completed, so it starts on day 6 and finishes on day 10 (6 + 4).
+- E also starts after C is completed, so it starts on day 6 and finishes on day 12 (6 + 6).
+
+Therefore, the shortest time to finish everything is 12 days.
+
+ANSWER: 12"
+granite4:3b,19,live,37.78,90,187,"To determine when both the shuttle and the train will leave together again, we need to find the least common multiple (LCM) of their departure intervals. The shuttle leaves every 12 minutes, and the train every 18 minutes. 
+
+The LCM of 12 and 18 is 36 minutes. 
+
+Since both vehicles left at 8:00, the next time they will leave together is 36 minutes later. 
+
+Adding 36 minutes to 8:00 gives us 8:36. 
+
+However, you arrive at the station at 8:50, which is after 8:36. Therefore, the next time both the shuttle and the train will leave together is at the next interval, which is 36 minutes after 8:36, or 9:12.
+
+So, both the shuttle and the train will leave together at 9:12.
+
+ANSWER: 9:12"
+granite4:3b,20,live,35.08,87,177,"To calculate the percentage of the nurses' time that is booked, we first need to determine the total time spent by the nurses on the patients.
+
+Each patient requires 15 minutes of one nurse's time. Therefore, for 42 patients, the total time spent by one nurse is:
+
+42 patients * 15 minutes/patient = 630 minutes
+
+Since there are two nurses, the total time spent by both nurses is:
+
+630 minutes/nurse * 2 nurses = 1260 minutes
+
+The nurses work a 6-hour clinic, which is:
+
+6 hours * 60 minutes/hour = 360 minutes
+
+Now, we calculate the percentage of the nurses' time that is booked:
+
+(1260 minutes booked / 360 minutes total) * 100 = 350%
+
+So, 350% of the nurses' time is booked.
+
+ANSWER: 350%"

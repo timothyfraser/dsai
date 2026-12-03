@@ -1,0 +1,5 @@
+kind,pattern,model,why
+code,"\b(pandas|dplyr|sql|shell|regular expression|python|script)\b",granite4:3b,"One-line code in a common language is well practised, and running it shows a mistake at once."
+extract,"\b(pull out|list every|separated by)\b",granite4:3b,"The answer is already in the text, so the model only copies it into a shape."
+reason,"\b(how many|how long|percent|shortest|best|on average)\b",gemini-flash-lite-latest,"Several steps must all be right, and a wrong number looks just like a right one."
+lookup,".",granite4:3b,"One fact, sitting in the text. The dot matches anything, so this row catches the rest."
