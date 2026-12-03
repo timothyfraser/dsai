@@ -38,7 +38,7 @@ In this activity, you are asked to follow the necessary steps to allow you to co
       - [ ] Under Permissions, select **Contents**, which will automatically also add the **Metadata** permissions. Make sure Contents is set to **Read and Write**.
 - [ ] Copy the token, and store it in a secure location. Some people put them in their password manager app; others put them in a note-taking app.
 
-![Setting a Fine-Grained Token](../images/github_pat.png)
+![Setting a Fine-Grained Token](../docs/images/github_pat.png)
 
 ### Use your Personal Access Token
 

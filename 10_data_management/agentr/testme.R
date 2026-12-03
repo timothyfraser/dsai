@@ -19,8 +19,6 @@ if (!nzchar(base)) {
 }
 # Or if local, try this:
 # base = "http://localhost:8000"
-# Or if trying the instructor's deployment, try this:
-# base = "https://teach.systems-apps.com/autonomous_agent"
 
 cat("# Smoke test at", base, "\n\n")
 

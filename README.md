@@ -1,3 +1,10 @@
+# 🚧 COURSE STILL IN DEVELOPMENT (2027) 🚧
+
+> **This is the spring 2027 version of the course, and it is still being built.** Files may change before the term starts.
+> Looking for the finished spring 2026 version? Use the [`v2026` branch](https://github.com/timothyfraser/dsai/tree/v2026).
+
+---
+
 ![Banner Image](docs/images/banner.png)
 
 # `dsai` - Data Science and AI for Systems Engineering

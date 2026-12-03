@@ -107,7 +107,7 @@ See below for a list of other helpful items.
 | Extension Name | Purpose | Value Rating |
 |:---------------|:--------|:------------|
 | [PowerShell](https://marketplace.visualstudio.com/items?itemName=ms-vscode.powershell) | PowerShell language support for Windows scripting | ⭐⭐⭐ |
-| [Remote - WSL](https://marketplace.visualstudio.com/items?itemName=anysphere.remote-wsl) | Use Windows Subsystem for Linux from Cursor | ⭐⭐⭐ |
+| Remote - WSL (search "WSL" in Cursor's Extensions panel) | Use Windows Subsystem for Linux from Cursor | ⭐⭐⭐ |
 
 ### Themes
 

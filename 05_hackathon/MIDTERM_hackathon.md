@@ -99,7 +99,7 @@ Your project will receive a score of **0 to 100** based on:
 
 ---
 
-![](../../docs/prep/icons.png)
+![](../docs/images/icons.png)
 
 ---
 

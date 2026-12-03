@@ -12,42 +12,56 @@
 # (Recommended: Python 3.12, R 4.4.1)
 
 # --- PYTHON DEPENDENCIES ---
-# Ensure python is available
-python --version || echo "⚠️ Python not found. Please install Python manually."
-
-
-# --- PIP INSTALLATION (if missing) ---
-# Try to install pip if not found
-if ! command -v pip &> /dev/null; then
-  echo "⚠️ pip not found. Attempting to install pip..."
-  # Download get-pip.py
-  curl -O https://bootstrap.pypa.io/get-pip.py
-  # Try to use python to install pip
-  python get-pip.py
-  # Clean up
-  rm get-pip.py
-  # Re-check pip
-  pip --version || echo "❌ pip installation failed. Please install pip manually: https://pip.pypa.io/en/stable/installation/"
+# Find the Python that exists. Mac and Linux name it python3; Windows (Git Bash) names it python.
+FAILED=""
+if command -v python3 &> /dev/null; then
+  PY=python3
+elif command -v python &> /dev/null; then
+  PY=python
 else
-  echo "✅ pip is already installed."
+  PY=""
+  echo "⚠️ Python not found. Please install Python manually."
+  FAILED="$FAILED python"
 fi
 
-# Ensure pip is available
-pip --version || echo "⚠️ pip not found. Please ensure pip is installed."
+if [ -n "$PY" ]; then
+  "$PY" --version
 
-# Install Python packages
-pip install --upgrade pip
-pip install fastapi uvicorn pydantic pandas requests matplotlib shiny
+  # --- PIP INSTALLATION (if missing) ---
+  # Using "$PY" -m pip guarantees pip belongs to the same Python we just found.
+  if ! "$PY" -m pip --version &> /dev/null; then
+    echo "⚠️ pip not found. Attempting to install pip..."
+    # Download get-pip.py
+    curl -O https://bootstrap.pypa.io/get-pip.py
+    # Try to use python to install pip
+    "$PY" get-pip.py
+    # Clean up
+    rm -f get-pip.py
+    # Re-check pip
+    "$PY" -m pip --version || echo "❌ pip installation failed. Please install pip manually: https://pip.pypa.io/en/stable/installation/"
+  else
+    echo "✅ pip is already installed."
+  fi
+
+  # Install Python packages (python-dotenv reads your .env files)
+  "$PY" -m pip install --upgrade pip || FAILED="$FAILED pip-upgrade"
+  for pkg in fastapi uvicorn pydantic pandas requests matplotlib shiny python-dotenv; do
+    "$PY" -m pip install "$pkg" || FAILED="$FAILED $pkg"
+  done
+fi
 
 # --- R DEPENDENCIES ---
 # Ensure R is available
-R --version || echo "⚠️ R not found. Please install R manually."
+R --version || { echo "⚠️ R not found. Please install R manually."; FAILED="$FAILED R"; }
 
 # Install R packages (run in R)
 R -q -e 'install.packages(c(
   "shiny", "plumber", "jsonlite", "httr", "httr2", "dplyr", "readr", "googlesheets4", "ollamar", "future", "parallel", "stringr", "ggplot2"
-), repos = c(CRAN = "https://packagemanager.posit.co/cran/latest"))'
+), repos = c(CRAN = "https://packagemanager.posit.co/cran/latest"))' || FAILED="$FAILED R-packages"
 
 # --- DONE ---
-echo "✅ All dependencies installation commands have been run. If you see errors above, please install Python and R manually first."
-
+if [ -z "$FAILED" ]; then
+  echo "✅ All dependencies installation commands ran without errors."
+else
+  echo "❌ These steps failed:$FAILED. Scroll up for the error messages, fix them, and run this script again."
+fi

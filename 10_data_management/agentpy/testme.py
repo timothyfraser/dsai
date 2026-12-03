@@ -50,8 +50,6 @@ def main() -> None:
         sys.exit(1)
     # If testing locally instead of a deployed URL, set:
     # base = "http://localhost:8000"
-    # If testing the instructor deployment, set:
-    # base = "https://teach.systems-apps.com/autonomous_agent"
 
     headers = {"Content-Type": "application/json"}
     connect_viewer_key = os.getenv("CONNECT_VIEWER_KEY", "").strip()
