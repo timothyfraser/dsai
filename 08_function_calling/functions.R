@@ -2,6 +2,59 @@
 
 # This script contains functions used for multi-agent orchestration in R.
 
+#' @name check_permission
+#' @title Check one tool call against a list
+#' @description Decides what happens to one tool call: "allow", "ask" or "deny".
+#' @param name The name of the tool the model asked for.
+#' @param args A list of the arguments the model asked for.
+#' @param tools A list of the tool metadata that was offered to the model.
+#' @param permissions A list of rules named 'allow', 'ask' and 'deny', plus a 'default'. If NULL, any tool that was offered may run.
+#' @return "allow", "ask" or "deny"
+#' @export
+check_permission = function(name, args, tools, permissions = NULL){
+
+  # A tool that was never offered never runs
+  offered = sapply(tools, function(tool) tool[["function"]]$name)
+  if(!name %in% offered) { return("deny") }
+  if(is.null(permissions)) { return("allow") }
+
+  # Write the call the way the rules do, eg. save_draft(drafts/release.md)
+  # The part in brackets is the tool's first required input.
+  required = tools[[match(name, offered)]][["function"]]$parameters$required
+  target = if(length(required) > 0) { as.character(args[[ required[[1]] ]]) } else { "" }
+  call = paste0(name, "(", target, ")")
+
+  # Does the call match any rule in a list? In a rule, * means anything.
+  matches = function(rules) {
+    any(unlist(lapply(rules, function(rule) { grepl(utils::glob2rx(rule), call) })))
+  }
+
+  # The strictest answer wins: deny, then ask, then allow
+  if(matches(permissions$deny)) { return("deny") }
+  if(matches(permissions$ask)) { return("ask") }
+  if(matches(permissions$allow)) { return("allow") }
+
+  # No rule matched? Then the default.
+  if(is.null(permissions$default)) { return("deny") }
+  return(permissions$default)
+}
+
+#' @name ask_person
+#' @title Ask the person at the keyboard
+#' @description Asks whether one tool call may run. If nobody is there to ask, the answer is no.
+#' @param name The name of the tool the model asked for.
+#' @param args A list of the arguments the model asked for.
+#' @return TRUE or FALSE
+#' @export
+ask_person = function(name, args){
+  if(!interactive()) {
+    cat("Nobody is here to ask, so the answer is no.\n")
+    return(FALSE)
+  }
+  reply = readline(paste0("The agent wants to run ", name, " with ", toString(args), ". Let it? (y/n) "))
+  return(tolower(trimws(reply)) == "y")
+}
+
 #' @name agent
 #' @title Agent Wrapper Function
 #' @description A helper wrapper function that will run a single agent, with or without tools.
@@ -10,13 +63,14 @@
 #' @param output The output format to be used for the agent. Options are "text", "jsonlist", "tools", "df", and more. See \code{ollamar::chat} for more options.
 #' @param tools A list of tools metadata to be used for the agent.
 #' @param all If TRUE, return all responses from the agent (eg. all values of the tool call result list.) If FALSE, return only the last response.
+#' @param permissions What the agent may do. See \code{check_permission()}.
 #' @note If the agent has tools, those tools must be named as objects in the **global environment**.
 #' @note If the agent has tools, perform a tool call.
 #' @note If the agent has NO tools, perform a standard chat.
 #' @importFrom ollamar chat
 #' @return A list of responses from the agent.
 #' @export 
-agent = function(messages, model = "granite4:3b", output = "text", tools = NULL, all = FALSE){
+agent = function(messages, model = "granite4:3b", output = "text", tools = NULL, all = FALSE, permissions = NULL){
 
     # # Testing values
     # messages = create_message(role = "user", content = "Add 3 + 5.")
@@ -59,8 +113,18 @@ agent = function(messages, model = "granite4:3b", output = "text", tools = NULL,
     if(n_resp > 0){
     for(i in 1:n_resp) {
     # i = 1
+    # Check the call against the list before anything runs
+    decision = check_permission(resp[[i]]$name, resp[[i]]$arguments, tools, permissions)
+    if(!is.null(permissions)) { cat(resp[[i]]$name, ": ", decision, "\n", sep = "") }
+    if(decision == "ask") {
+      if(ask_person(resp[[i]]$name, resp[[i]]$arguments)) { decision = "allow" }
+    }
     # Save the result of the tool call in an 'output' field 
-    resp[[i]]$output = do.call(resp[[i]]$name, resp[[i]]$arguments)
+    if(decision == "allow") {
+      resp[[i]]$output = do.call(resp[[i]]$name, resp[[i]]$arguments)
+    } else {
+      resp[[i]]$output = paste0("Not allowed: ", resp[[i]]$name)
+    }
     }
     }
     if(all) { return(resp) } else { return(resp[[n_resp]]$output) }
@@ -68,7 +132,7 @@ agent = function(messages, model = "granite4:3b", output = "text", tools = NULL,
 
 }
 
-agent_run = function(role, task, tools = NULL, output = "text",model = MODEL){
+agent_run = function(role, task, tools = NULL, output = "text",model = MODEL, permissions = NULL){
   # Testing values
   # role = role2; task = df_as_text(result1); 
   # tools = NULL; output = "text"; model = MODEL;
@@ -80,7 +144,7 @@ agent_run = function(role, task, tools = NULL, output = "text",model = MODEL){
   )
 
   # Run the agent
-  resp = agent(messages = messages, model = model, output = output, tools = tools)
+  resp = agent(messages = messages, model = model, output = output, tools = tools, permissions = permissions)
   return(resp)
 
 }
