@@ -25,7 +25,8 @@ MODEL = "granite4:3b"
 # to make their behavior more precise and consistent.
 # Rules are defined in 04_rules.yaml for easier maintenance and version control.
 
-# Learn more about standard AI rules formatting here: https://aicodingrules.org/
+# There is no one standard for a rules file. One proposal: https://aicodingrules.org/
+# The closest thing is AGENTS.md, plain text that many coding agents read: https://agents.md/
 
 # Load in rules
 rules = yaml::read_yaml("06_agents/04_rules.yaml")

@@ -59,6 +59,12 @@ agent = function(messages, model = "granite4:3b", output = "text", tools = NULL,
     if(n_resp > 0){
     for(i in 1:n_resp) {
     # i = 1
+    # A tool that was never offered never runs
+    offered = sapply(tools, function(tool) tool[["function"]]$name)
+    if(!resp[[i]]$name %in% offered) {
+      resp[[i]]$output = paste0("Not allowed: ", resp[[i]]$name)
+      next
+    }
     # Save the result of the tool call in an 'output' field 
     resp[[i]]$output = do.call(resp[[i]]$name, resp[[i]]$arguments)
     }

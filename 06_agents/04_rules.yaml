@@ -1,3 +1,6 @@
+# These rules are guidance: the model reads them, and it can still get them wrong.
+# For what an agent MAY do, the code has to check. See 08_function_calling/05_permissions.yaml
+
 rules:
   data_analysis:
   - id: "data-analysis-precision"

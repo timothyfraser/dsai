@@ -86,6 +86,12 @@ def agent(messages, model=DEFAULT_MODEL, output="text", tools=None, all=False):
                 func_name = tool_call["function"]["name"]
                 func_args = json.loads(tool_call["function"]["arguments"])
                 
+                # A tool that was never offered never runs
+                offered = [tool["function"]["name"] for tool in tools]
+                if func_name not in offered:
+                    tool_call["output"] = f"Not allowed: {func_name}"
+                    continue
+                
                 # Get the function from globals and execute it
                 func = globals().get(func_name)
                 if func:

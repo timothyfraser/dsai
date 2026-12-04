@@ -1,0 +1,23 @@
+# 05_permissions.yaml
+# What one agent should do, and what it may do.
+# Read by 05_permissions.R and 05_permissions.py
+# Tim Fraser
+
+press_officer:
+
+  # GUIDANCE: the model reads this. It can still get it wrong.
+  guidance: |
+    You write press releases about drug shortages.
+    Keep it to two sentences. Name the data source, the FDA.
+
+  # PERMISSIONS: the code checks this before any tool runs. The model gets no vote.
+  # The strictest answer wins: deny, then ask, then allow.
+  # No rule matches? Then the default.
+  permissions:
+    default: deny
+    allow:
+      - "save_draft(drafts/*)"
+    ask:
+      - "send_email(*)"
+    deny:
+      - "save_draft(*..*)"   # .. climbs out of the drafts folder

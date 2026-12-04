@@ -14,6 +14,7 @@ import json      # for working with JSON
 import pandas as pd  # for data manipulation
 import sys       # for stack frame inspection
 import time      # for simple polling/retry
+import fnmatch   # for matching a tool call to a rule, eg. save_draft(drafts/*)
 
 # If you haven't already, install these packages...
 # pip install requests pandas
@@ -50,9 +51,64 @@ def ensure_ollama_available(max_wait_seconds: int = 15, poll_interval_seconds: f
         f"Last error: {last_err}"
     )
 
-# 1. AGENT FUNCTION ###################################
+# 1. PERMISSIONS ###################################
 
-def agent(messages, model=DEFAULT_MODEL, output="text", tools=None, all=False):
+def check_permission(name, args, tools, permissions=None):
+    """
+    Decide what happens to one tool call: "allow", "ask" or "deny".
+    
+    Parameters:
+    -----------
+    name : str
+        The name of the tool the model asked for
+    args : dict
+        The arguments the model asked for
+    tools : list
+        The tool metadata that was offered to the model
+    permissions : dict, optional
+        Lists of rules named 'allow', 'ask' and 'deny', plus a 'default'.
+        If None, any tool that was offered may run.
+    
+    Returns:
+    --------
+    str
+        "allow", "ask" or "deny"
+    """
+    
+    # A tool that was never offered never runs
+    offered = {tool["function"]["name"]: tool["function"] for tool in tools}
+    if name not in offered:
+        return "deny"
+    if permissions is None:
+        return "allow"
+    
+    # Write the call the way the rules do, eg. save_draft(drafts/release.md)
+    # The part in brackets is the tool's first required input.
+    required = offered[name]["parameters"].get("required", [])
+    target = str(args.get(required[0], "")) if required else ""
+    call = f"{name}({target})"
+    
+    # The strictest answer wins: deny, then ask, then allow
+    for decision in ["deny", "ask", "allow"]:
+        rules = permissions.get(decision) or []
+        if any(fnmatch.fnmatchcase(call, rule) for rule in rules):
+            return decision
+    
+    # No rule matched? Then the default.
+    return permissions.get("default", "deny")
+
+
+def ask_person(name, args):
+    """Ask the person at the keyboard. If nobody is there to ask, the answer is no."""
+    if not sys.stdin or not sys.stdin.isatty():
+        print("Nobody is here to ask, so the answer is no.")
+        return False
+    reply = input(f"The agent wants to run {name} with {args}. Let it? (y/n) ")
+    return reply.strip().lower() == "y"
+
+# 2. AGENT FUNCTION ###################################
+
+def agent(messages, model=DEFAULT_MODEL, output="text", tools=None, all=False, permissions=None):
     """
     Agent wrapper function that runs a single agent, with or without tools.
     
@@ -69,6 +125,8 @@ def agent(messages, model=DEFAULT_MODEL, output="text", tools=None, all=False):
         List of tool metadata dictionaries for function calling
     all : bool
         If True, return all responses. If False, return only the last response.
+    permissions : dict, optional
+        What the agent may do. See check_permission().
     
     Returns:
     --------
@@ -119,6 +177,16 @@ def agent(messages, model=DEFAULT_MODEL, output="text", tools=None, all=False):
                 # Keep behavior consistent with the R examples (where arguments are already structured).
                 func_args = json.loads(raw_args) if isinstance(raw_args, str) else raw_args
                 
+                # Check the call against the list before anything runs
+                decision = check_permission(func_name, func_args, tools, permissions)
+                if permissions is not None:
+                    print(f"{func_name}: {decision}")
+                if decision == "ask" and ask_person(func_name, func_args):
+                    decision = "allow"
+                if decision != "allow":
+                    tool_call["output"] = f"Not allowed: {func_name}"
+                    continue
+                
                 # Get the function from globals and execute it
                 func = globals().get(func_name)
                 # `agent()` lives in this module, but students typically define tool functions
@@ -150,7 +218,7 @@ def agent(messages, model=DEFAULT_MODEL, output="text", tools=None, all=False):
             return result["message"]["content"]
 
 
-def agent_run(role, task, tools=None, output="text", model=DEFAULT_MODEL):
+def agent_run(role, task, tools=None, output="text", model=DEFAULT_MODEL, permissions=None):
     """
     Run an agent with a specific role and task.
     
@@ -166,6 +234,8 @@ def agent_run(role, task, tools=None, output="text", model=DEFAULT_MODEL):
         Output format (default: "text")
     model : str
         Model to use (default: DEFAULT_MODEL)
+    permissions : dict, optional
+        What the agent may do. See check_permission().
     
     Returns:
     --------
@@ -180,11 +250,11 @@ def agent_run(role, task, tools=None, output="text", model=DEFAULT_MODEL):
     ]
     
     # Run the agent
-    resp = agent(messages=messages, model=model, output=output, tools=tools)
+    resp = agent(messages=messages, model=model, output=output, tools=tools, permissions=permissions)
     return resp
 
 
-# 2. DATA CONVERSION FUNCTION ###################################
+# 3. DATA CONVERSION FUNCTION ###################################
 
 def df_as_text(df):
     """
