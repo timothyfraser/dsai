@@ -7,7 +7,7 @@
 # A deployed server that passes W1 to W8 is half the lab. The other half is
 # the decision behind it: which tools went behind the server and which stayed
 # a function or a REST route, two alternatives you weighed, the reason (against
-# the table in Step 4), the evidence (the agent's tool call log), and who may
+# the table in Step 5), the evidence (the agent's tool call log), and who may
 # call the public address and holds its key. This script checks that every
 # part is written down. It cannot check that the reasoning is good: a reviewer
 # reads the file for that. It calls no server and no model, so it runs anywhere.

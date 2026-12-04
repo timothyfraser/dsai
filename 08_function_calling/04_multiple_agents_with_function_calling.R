@@ -113,7 +113,7 @@ tool_get_shortages = list(
 
 
 # Let's create an agentic workflow.
-task = "Get data on drug shortages for the category Psychiatry"
+task = "Get data on drug shortages for the category Psychiatry with limit 10"
 role1 = "I fetch information from the FDA Drug Shortages API"
 result1 = agent_run(role = role1, task = task, model = MODEL, output = "tools", tools = list(tool_get_shortages))
 
