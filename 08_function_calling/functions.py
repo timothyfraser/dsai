@@ -15,6 +15,7 @@ import pandas as pd  # for data manipulation
 import sys       # for stack frame inspection
 import time      # for simple polling/retry
 import fnmatch   # for matching a tool call to a rule, eg. save_draft(drafts/*)
+import os        # for finding the real place a path leads
 
 # If you haven't already, install these packages...
 # pip install requests pandas
@@ -85,7 +86,16 @@ def check_permission(name, args, tools, permissions=None):
     # Write the call the way the rules do, eg. save_draft(drafts/release.md)
     # The part in brackets is the tool's first required input.
     required = offered[name]["parameters"].get("required", [])
-    target = str(args.get(required[0], "")) if required else ""
+    target = args.get(required[0], "") if required else ""
+    # Only one plain piece of text can match a rule. A list, a number or nothing is refused.
+    if not isinstance(target, str):
+        return "deny"
+    # Rules match the real place a path leads, after any shortcut or .. is followed,
+    # written from the folder you run in: ./drafts/a.md and drafts/a.md are the same file.
+    try:
+        target = os.path.relpath(os.path.realpath(target)).replace("\\", "/")
+    except ValueError:  # on another drive, on Windows
+        return "deny"
     call = f"{name}({target})"
     
     # The strictest answer wins: deny, then ask, then allow
@@ -103,7 +113,10 @@ def ask_person(name, args):
     if not sys.stdin or not sys.stdin.isatty():
         print("Nobody is here to ask, so the answer is no.")
         return False
-    reply = input(f"The agent wants to run {name} with {args}. Let it? (y/n) ")
+    try:
+        reply = input(f"The agent wants to run {name} with {args}. Let it? (y/n) ")
+    except EOFError:
+        return False
     return reply.strip().lower() == "y"
 
 # 2. AGENT FUNCTION ###################################

@@ -21,7 +21,22 @@ check_permission = function(name, args, tools, permissions = NULL){
   # Write the call the way the rules do, eg. save_draft(drafts/release.md)
   # The part in brackets is the tool's first required input.
   required = tools[[match(name, offered)]][["function"]]$parameters$required
-  target = if(length(required) > 0) { as.character(args[[ required[[1]] ]]) } else { "" }
+  target = if(length(required) > 0) { args[[ required[[1]] ]] } else { "" }
+  if(is.list(target) && length(target) == 1) { target = target[[1]] }
+  # Only one plain piece of text can match a rule. A list, a number or nothing is refused.
+  if(!is.character(target) || length(target) != 1 || is.na(target)) { return("deny") }
+  # Rules match the real place a path leads, after any shortcut or .. is followed,
+  # written from the folder you run in: ./drafts/a.md and drafts/a.md are the same file.
+  if(nchar(target) > 0) {
+    # Follow the part of the path that exists; a new file's name is added back at the end
+    resolve = function(p) {
+      if(file.exists(p) || dirname(p) == p) { normalizePath(p, winslash = "/", mustWork = FALSE) }
+      else { file.path(resolve(dirname(p)), basename(p)) }
+    }
+    real = resolve(target)
+    here = paste0(normalizePath(getwd(), winslash = "/"), "/")
+    target = if(startsWith(real, here)) { substring(real, nchar(here) + 1) } else { real }
+  }
   call = paste0(name, "(", target, ")")
 
   # Does the call match any rule in a list? In a rule, * means anything.

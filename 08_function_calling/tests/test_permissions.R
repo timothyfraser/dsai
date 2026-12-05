@@ -18,8 +18,26 @@ stopifnot(
   check_permission("save_draft", list(), tools, rules) == "deny",
   check_permission("send_email", list(to = "press@example.org"), tools, rules) == "ask",
   check_permission("read_news", list(), tools, rules) == "deny",
-  check_permission("file.remove", list("homework.md"), tools, rules) == "deny"
+  check_permission("file.remove", list("homework.md"), tools, rules) == "deny",
+  check_permission("save_draft", list(path = "./drafts/release.md"), tools, rules) == "allow",
+  check_permission("save_draft", list(path = c("drafts/a.md", "C:/elsewhere.md")), tools, rules) == "deny",
+  check_permission("save_draft", list(path = list("drafts/a.md", "/elsewhere.md")), tools, rules) == "deny",
+  check_permission("save_draft", list(path = 7), tools, rules) == "deny",
+  check_permission("save_draft", list(path = "C:/elsewhere.md"), tools, rules) == "deny"
 )
+
+# 1b. A shortcut inside drafts/ that leads outside is refused
+here = getwd(); tmp = tempfile(); dir.create(file.path(tmp, "drafts"), recursive = TRUE); dir.create(file.path(tmp, "outside"))
+setwd(tmp)
+made = if(.Platform$OS.type == "windows") { Sys.junction(file.path(tmp, "outside"), file.path("drafts", "link")) } else { file.symlink(file.path(tmp, "outside"), file.path("drafts", "link")) }
+if(isTRUE(made)) {
+  stopifnot(check_permission("save_draft", list(path = "drafts/link/x.md"), tools, rules) == "deny",
+            check_permission("save_draft", list(path = "drafts/link/new/x.md"), tools, rules) == "deny",
+            check_permission("save_draft", list(path = "drafts/new/x.md"), tools, rules) == "allow",
+            check_permission("save_draft", list(path = "drafts/x.md"), tools, rules) == "allow")
+} else { cat("Skipped: cannot make a folder shortcut here.
+") }
+setwd(here); unlink(tmp, recursive = TRUE)
 
 # 2. With no list, a tool that was never offered still does not run
 stopifnot(

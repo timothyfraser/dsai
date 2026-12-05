@@ -53,6 +53,10 @@ class CheckPermission(unittest.TestCase):
             ("send_email", {"to": "press@example.org"}, "ask"),
             ("read_news", {}, "deny"),
             ("never_offered", {"path": "drafts/release.md"}, "deny"),
+            ("save_draft", {"path": "./drafts/release.md"}, "allow"),
+            ("save_draft", {"path": ["drafts/a.md", "C:/elsewhere.md"]}, "deny"),
+            ("save_draft", {"path": 7}, "deny"),
+            ("save_draft", {"path": "C:/elsewhere.md"}, "deny"),
         ]
         for name, args, want in cases:
             with self.subTest(name=name, args=args):
@@ -64,6 +68,29 @@ class CheckPermission(unittest.TestCase):
 
     def test_an_empty_list_denies(self):
         self.assertEqual(functions.check_permission("save_draft", {"path": "a"}, TOOLS, {"allow": None}), "deny")
+
+
+class Shortcut(unittest.TestCase):
+    def test_a_shortcut_inside_drafts_that_leads_outside_is_refused(self):
+        import os, subprocess, tempfile
+        here = os.getcwd()
+        with tempfile.TemporaryDirectory() as tmp:
+            os.chdir(tmp)
+            try:
+                os.makedirs("drafts")
+                os.makedirs("outside")
+                link = os.path.join("drafts", "link")
+                try:
+                    os.symlink(os.path.abspath("outside"), link, target_is_directory=True)
+                except OSError:
+                    r = subprocess.run(["cmd", "/c", "mklink", "/J", link, os.path.abspath("outside")], capture_output=True)
+                    if r.returncode != 0:
+                        self.skipTest("cannot make a folder shortcut here")
+                self.assertEqual(functions.check_permission("save_draft", {"path": "drafts/link/x.md"}, TOOLS, RULES), "deny")
+                self.assertEqual(functions.check_permission("save_draft", {"path": "drafts/link/new/x.md"}, TOOLS, RULES), "deny")
+                self.assertEqual(functions.check_permission("save_draft", {"path": "drafts/x.md"}, TOOLS, RULES), "allow")
+            finally:
+                os.chdir(here)
 
 
 class Agent(unittest.TestCase):
