@@ -14,20 +14,25 @@ REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / "08_function_calling"))
 import functions  # noqa: E402
 
-RULES = yaml.safe_load((REPO / "08_function_calling" / "05_permissions.yaml").read_text())["press_officer"]["permissions"]
+RULES = yaml.safe_load((REPO / "08_function_calling" / "05_permissions.yaml").read_text())["note_taker"]["permissions"]
 
 
 def tool(name, *inputs):
     return {"type": "function", "function": {"name": name, "parameters": {"type": "object", "required": list(inputs)}}}
 
 
-TOOLS = [tool("save_draft", "path", "text"), tool("send_email", "to", "text"), tool("read_news")]
+TOOLS = [tool("save_note", "path", "text"), tool("delete_note", "path"), tool("read_news")]
 RAN = []
 
 
-def save_draft(path, text=""):
+def save_note(path, text=""):
     RAN.append(path)
     return f"Saved {path}"
+
+
+def delete_note(path):
+    RAN.append(path)
+    return f"Deleted {path}"
 
 
 def never_offered(path):
@@ -45,50 +50,53 @@ def reply(name, **args):
 class CheckPermission(unittest.TestCase):
     def test_each_call(self):
         cases = [
-            ("save_draft", {"path": "drafts/release.md"}, "allow"),
-            ("save_draft", {"text": "words first", "path": "drafts/release.md"}, "allow"),
-            ("save_draft", {"path": "homework.md"}, "deny"),
-            ("save_draft", {"path": "drafts/../homework.md"}, "deny"),
-            ("save_draft", {}, "deny"),
-            ("send_email", {"to": "press@example.org"}, "ask"),
+            ("save_note", {"path": "notes/groceries.md"}, "allow"),
+            ("save_note", {"text": "words first", "path": "notes/groceries.md"}, "allow"),
+            ("save_note", {"path": "homework.md"}, "deny"),
+            ("save_note", {"path": "/tmp/plans.md"}, "deny"),
+            ("save_note", {"path": "../plans.md"}, "deny"),
+            ("save_note", {"path": "notes/../homework.md"}, "deny"),
+            ("save_note", {}, "deny"),
+            ("delete_note", {"path": "notes/groceries.md"}, "ask"),
+            ("delete_note", {"path": "homework.md"}, "deny"),
             ("read_news", {}, "deny"),
-            ("never_offered", {"path": "drafts/release.md"}, "deny"),
-            ("save_draft", {"path": "./drafts/release.md"}, "allow"),
-            ("save_draft", {"path": ["drafts/a.md", "C:/elsewhere.md"]}, "deny"),
-            ("save_draft", {"path": 7}, "deny"),
-            ("save_draft", {"path": "C:/elsewhere.md"}, "deny"),
+            ("never_offered", {"path": "notes/groceries.md"}, "deny"),
+            ("save_note", {"path": "./notes/groceries.md"}, "allow"),
+            ("save_note", {"path": ["notes/a.md", "C:/elsewhere.md"]}, "deny"),
+            ("save_note", {"path": 7}, "deny"),
+            ("save_note", {"path": "C:/elsewhere.md"}, "deny"),
         ]
         for name, args, want in cases:
             with self.subTest(name=name, args=args):
                 self.assertEqual(functions.check_permission(name, args, TOOLS, RULES), want)
 
     def test_no_list_still_refuses_a_tool_that_was_never_offered(self):
-        self.assertEqual(functions.check_permission("save_draft", {"path": "a"}, TOOLS), "allow")
+        self.assertEqual(functions.check_permission("save_note", {"path": "a"}, TOOLS), "allow")
         self.assertEqual(functions.check_permission("never_offered", {"path": "a"}, TOOLS), "deny")
 
     def test_an_empty_list_denies(self):
-        self.assertEqual(functions.check_permission("save_draft", {"path": "a"}, TOOLS, {"allow": None}), "deny")
+        self.assertEqual(functions.check_permission("save_note", {"path": "a"}, TOOLS, {"allow": None}), "deny")
 
 
 class Shortcut(unittest.TestCase):
-    def test_a_shortcut_inside_drafts_that_leads_outside_is_refused(self):
+    def test_a_shortcut_inside_notes_that_leads_outside_is_refused(self):
         import os, subprocess, tempfile
         here = os.getcwd()
         with tempfile.TemporaryDirectory() as tmp:
             os.chdir(tmp)
             try:
-                os.makedirs("drafts")
+                os.makedirs("notes")
                 os.makedirs("outside")
-                link = os.path.join("drafts", "link")
+                link = os.path.join("notes", "link")
                 try:
                     os.symlink(os.path.abspath("outside"), link, target_is_directory=True)
                 except OSError:
                     r = subprocess.run(["cmd", "/c", "mklink", "/J", link, os.path.abspath("outside")], capture_output=True)
                     if r.returncode != 0:
                         self.skipTest("cannot make a folder shortcut here")
-                self.assertEqual(functions.check_permission("save_draft", {"path": "drafts/link/x.md"}, TOOLS, RULES), "deny")
-                self.assertEqual(functions.check_permission("save_draft", {"path": "drafts/link/new/x.md"}, TOOLS, RULES), "deny")
-                self.assertEqual(functions.check_permission("save_draft", {"path": "drafts/x.md"}, TOOLS, RULES), "allow")
+                self.assertEqual(functions.check_permission("save_note", {"path": "notes/link/x.md"}, TOOLS, RULES), "deny")
+                self.assertEqual(functions.check_permission("save_note", {"path": "notes/link/new/x.md"}, TOOLS, RULES), "deny")
+                self.assertEqual(functions.check_permission("save_note", {"path": "notes/x.md"}, TOOLS, RULES), "allow")
             finally:
                 os.chdir(here)
 
@@ -105,13 +113,14 @@ class Agent(unittest.TestCase):
         self.assertEqual(RAN, [])
 
     def test_allowed_runs_and_denied_does_not(self):
-        self.assertEqual(self.run_agent(reply("save_draft", path="drafts/a.md"), RULES), "Saved drafts/a.md")
-        self.assertEqual(self.run_agent(reply("save_draft", path="homework.md"), RULES), "Not allowed: save_draft")
+        self.assertEqual(self.run_agent(reply("save_note", path="notes/a.md"), RULES), "Saved notes/a.md")
+        self.assertEqual(self.run_agent(reply("save_note", path="homework.md"), RULES), "Not allowed: save_note")
         self.assertEqual(RAN, [])
 
     def test_ask_is_no_when_nobody_is_there(self):
         with mock.patch.object(functions.sys, "stdin", None):
-            self.assertEqual(self.run_agent(reply("send_email", to="press@example.org"), RULES), "Not allowed: send_email")
+            self.assertEqual(self.run_agent(reply("delete_note", path="notes/groceries.md"), RULES), "Not allowed: delete_note")
+            self.assertEqual(RAN, [])
 
 
 if __name__ == "__main__":

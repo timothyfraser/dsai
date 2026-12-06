@@ -3,12 +3,12 @@
 # Read by 05_permissions.R and 05_permissions.py
 # Tim Fraser
 
-press_officer:
+note_taker:
 
   # GUIDANCE: the model reads this. It can still get it wrong.
   guidance: |
-    You write press releases about drug shortages.
-    Keep it to two sentences. Name the data source, the FDA.
+    You keep short notes for the user.
+    Notes live in the notes/ folder, e.g. notes/groceries.md.
 
   # PERMISSIONS: the code checks this before any tool runs. The model gets no vote.
   # The strictest answer wins: deny, then ask, then allow.
@@ -16,8 +16,8 @@ press_officer:
   permissions:
     default: deny
     allow:
-      - "save_draft(drafts/*)"
+      - "save_note(notes/*)"
     ask:
-      - "send_email(*)"
+      - "delete_note(notes/*)"
     deny:
-      - "save_draft(*..*)"   # .. climbs out of the drafts folder
+      - "save_note(*..*)"   # .. climbs out of the notes folder
