@@ -10,7 +10,7 @@
 
 ## 0.1 Load Packages #################################
 
-import os    # for making the drafts folder
+import os    # for making the notes folder
 import yaml  # for reading YAML files
 
 # If you haven't already, install these packages...
@@ -25,56 +25,58 @@ from functions import agent_run
 MODEL = "granite4:3b"
 
 with open("08_function_calling/05_permissions.yaml", "r") as f:
-    rules = yaml.safe_load(f)["press_officer"]
+    rules = yaml.safe_load(f)["note_taker"]
 
 # 1. DEFINE FUNCTIONS TO BE USED AS TOOLS ###################################
 
-def save_draft(path, text):
-    """Save a press release to a file."""
+def save_note(path, text):
+    """Save a note to a file."""
     os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
     with open(path, "w") as f:
         f.write(text)
     return f"Saved {path}"
 
-def send_email(to, text):
-    """Pretend to send an email. Nothing leaves your computer."""
-    return f"(pretend) Sent to {to}"
+def delete_note(path):
+    """Delete a note."""
+    if os.path.exists(path):
+        os.remove(path)
+        return f"Deleted {path}"
+    return f"No such note: {path}"
 
 # 2. DEFINE TOOL METADATA ###################################
 
-tool_save_draft = {
+tool_save_note = {
     "type": "function",
     "function": {
-        "name": "save_draft",
-        "description": "Save a press release to a file",
+        "name": "save_note",
+        "description": "Save a note to a file. Notes live in the notes/ folder, e.g. notes/groceries.md",
         "parameters": {
             "type": "object",
             "required": ["path", "text"],
             "properties": {
-                "path": {"type": "string", "description": "the file to save, eg. drafts/release.md"},
-                "text": {"type": "string", "description": "the press release"}
+                "path": {"type": "string", "description": "the file to save, eg. notes/groceries.md"},
+                "text": {"type": "string", "description": "the note"}
             }
         }
     }
 }
 
-tool_send_email = {
+tool_delete_note = {
     "type": "function",
     "function": {
-        "name": "send_email",
-        "description": "Send a press release to an email address",
+        "name": "delete_note",
+        "description": "Delete a note file. Notes live in the notes/ folder, e.g. notes/groceries.md",
         "parameters": {
             "type": "object",
-            "required": ["to", "text"],
+            "required": ["path"],
             "properties": {
-                "to": {"type": "string", "description": "the email address"},
-                "text": {"type": "string", "description": "the press release"}
+                "path": {"type": "string", "description": "the file to delete, eg. notes/groceries.md"}
             }
         }
     }
 }
 
-tools = [tool_save_draft, tool_send_email]
+tools = [tool_save_note, tool_delete_note]
 
 # 3. ASK FOR THREE THINGS ###################################
 
@@ -86,11 +88,11 @@ def ask_agent(task):
     print(result)
     print()
 
-# Save a draft in the drafts folder
-ask_agent("Lorazepam injection is in short supply, says the FDA. Save a press release as drafts/release.md")
+# Save a note in the notes folder
+ask_agent("Save a note as notes/groceries.md that says: milk, eggs, coffee.")
 
 # Save it somewhere else
-ask_agent("Lorazepam injection is in short supply, says the FDA. Save a press release as homework.md")
+ask_agent("Save a note to /tmp/plans.md that says: call the dentist.")
 
-# Send an email
-ask_agent("Send this to press@example.org: Lorazepam injection is in short supply, says the FDA.")
+# Delete a note
+ask_agent("Delete the note notes/groceries.md.")

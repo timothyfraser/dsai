@@ -21,73 +21,79 @@ source("08_function_calling/functions.R")
 
 MODEL = "granite4:3b"
 
-rules = yaml::read_yaml("08_function_calling/05_permissions.yaml")$press_officer
+rules = yaml::read_yaml("08_function_calling/05_permissions.yaml")$note_taker
 
 # 1. DEFINE FUNCTIONS TO BE USED AS TOOLS ###################################
 
-# Save a press release to a file
-save_draft = function(path, text){
+# Save a note to a file
+save_note = function(path, text){
   dir.create(dirname(path), showWarnings = FALSE, recursive = TRUE)
   writeLines(text, path)
   return(paste0("Saved ", path))
 }
 
-# Pretend to send an email. Nothing leaves your computer.
-send_email = function(to, text){
-  return(paste0("(pretend) Sent to ", to))
+# Delete a note
+delete_note = function(path){
+  if(file.exists(path)){
+    file.remove(path)
+    return(paste0("Deleted ", path))
+  }
+  return(paste0("No such note: ", path))
 }
 
 # 2. DEFINE TOOL METADATA ###################################
 
-tool_save_draft = list(
+tool_save_note = list(
   type = "function",
   "function" = list(
-    name = "save_draft",
-    description = "Save a press release to a file",
+    name = "save_note",
+    description = "Save a note to a file. Notes live in the notes/ folder, e.g. notes/groceries.md",
     parameters = list(
       type = "object",
       required = list("path", "text"),
       properties = list(
-        path = list(type = "string", description = "the file to save, eg. drafts/release.md"),
-        text = list(type = "string", description = "the press release")
+        path = list(type = "string", description = "the file to save, eg. notes/groceries.md"),
+        text = list(type = "string", description = "the note")
       )
     )
   )
 )
 
-tool_send_email = list(
+tool_delete_note = list(
   type = "function",
   "function" = list(
-    name = "send_email",
-    description = "Send a press release to an email address",
+    name = "delete_note",
+    description = "Delete a note file. Notes live in the notes/ folder, e.g. notes/groceries.md",
     parameters = list(
       type = "object",
-      required = list("to", "text"),
+      required = list("path"),
       properties = list(
-        to = list(type = "string", description = "the email address"),
-        text = list(type = "string", description = "the press release")
+        path = list(type = "string", description = "the file to delete, eg. notes/groceries.md")
       )
     )
   )
 )
 
-tools = list(tool_save_draft, tool_send_email)
+tools = list(tool_save_note, tool_delete_note)
 
 # 3. ASK FOR THREE THINGS ###################################
 
 # A small helper, so each request below is one line
 ask_agent = function(task){
-  cat(task, "\n")
+  cat(task, "
+")
   result = agent_run(role = rules$guidance, task = task, model = MODEL, output = "tools",
                      tools = tools, permissions = rules$permissions)
-  cat(result, "\n\n")
+  cat(result, "
+
+")
 }
 
-# Save a draft in the drafts folder
-ask_agent("Lorazepam injection is in short supply, says the FDA. Save a press release as drafts/release.md")
+# Save a note in the notes folder
+ask_agent("Save a note as notes/groceries.md that says: milk, eggs, coffee.")
 
 # Save it somewhere else
-ask_agent("Lorazepam injection is in short supply, says the FDA. Save a press release as homework.md")
+ask_agent("Save a note to /tmp/plans.md that says: call the dentist.")
 
-# Send an email
-ask_agent("Send this to press@example.org: Lorazepam injection is in short supply, says the FDA.")
+# Delete a note
+ask_agent("Delete the note notes/groceries.md.")

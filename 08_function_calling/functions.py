@@ -93,9 +93,15 @@ def check_permission(name, args, tools, permissions=None):
     # Rules match the real place a path leads, after any shortcut or .. is followed,
     # written from the folder you run in: ./drafts/a.md and drafts/a.md are the same file.
     try:
-        target = os.path.relpath(os.path.realpath(target)).replace("\\", "/")
+        real = os.path.realpath(target)
+        target = os.path.relpath(real)
     except ValueError:  # on another drive, on Windows
         return "deny"
+    # A .. still left in the real path would climb out
+    if ".." in real.split(os.sep):
+        return "deny"
+    # Only the system's own separator splits folders. On macOS/Linux a \ is a letter in a file name.
+    target = target.replace(os.sep, "/")
     call = f"{name}({target})"
     
     # The strictest answer wins: deny, then ask, then allow

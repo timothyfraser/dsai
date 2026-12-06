@@ -32,8 +32,8 @@ Complete these activities in order:
    - [`04_multiple_agents_with_function_calling.R`](04_multiple_agents_with_function_calling.R) — Multi-agent workflow (R)
 4. Which tools are off-limits? Give an agent a list of what it may do
    - [`05_permissions.yaml`](05_permissions.yaml) — What to allow, ask about and deny
-   - [`05_permissions.py`](05_permissions.py) — An agent that obeys the list (Python)
-   - [`05_permissions.R`](05_permissions.R) — An agent that obeys the list (R)
+   - [`05_permissions.py`](05_permissions.py) — A note-taking agent that obeys the list (Python)
+   - [`05_permissions.R`](05_permissions.R) — A note-taking agent that obeys the list (R)
 5. [ACTIVITY: Build and Deploy an MCP Server](ACTIVITY_mcp_server.md)
    - [`mcp_plumber/`](mcp_plumber/) — MCP over HTTP with **Plumber** (R); see [mcp_plumber/README.md](mcp_plumber/README.md)
    - [`mcp_fastapi/`](mcp_fastapi/) — same protocol with **FastAPI** (Python); see [mcp_fastapi/README.md](mcp_fastapi/README.md)
