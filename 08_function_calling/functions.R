@@ -30,10 +30,22 @@ check_permission = function(name, args, tools, permissions = NULL){
   if(nchar(target) > 0) {
     # Follow the part of the path that exists; a new file's name is added back at the end
     resolve = function(p) {
-      if(file.exists(p) || dirname(p) == p) { normalizePath(p, winslash = "/", mustWork = FALSE) }
-      else { file.path(resolve(dirname(p)), basename(p)) }
+      # A shortcut whose target is missing still leads somewhere: follow it
+      link = Sys.readlink(p)
+      if(!is.na(link) && nzchar(link) && !file.exists(p)) { return(resolve(if(startsWith(link, "/")) link else file.path(dirname(p), link))) }
+      if(file.exists(p) || dirname(p) == p) {
+        # On Windows such a shortcut exists but cannot be opened, so it is refused
+        if(is.na(suppressWarnings(file.mtime(p)))) { stop("cannot open ", p) }
+        return(normalizePath(p, winslash = "/", mustWork = TRUE))
+      }
+      # A folder that does not exist is no shortcut, so work out . and .. by hand
+      if(basename(p) == "..") { return(dirname(resolve(dirname(p)))) }
+      if(basename(p) == ".") { return(resolve(dirname(p))) }
+      file.path(resolve(dirname(p)), basename(p))
     }
-    real = resolve(target)
+    real = tryCatch(resolve(target), error = function(e) NA)
+    # A shortcut that leads nowhere, or a .. still left in the path, is refused
+    if(is.na(real) || ".." %in% strsplit(real, "/")[[1]]) { return("deny") }
     here = paste0(normalizePath(getwd(), winslash = "/"), "/")
     target = if(startsWith(real, here)) { substring(real, nchar(here) + 1) } else { real }
   }

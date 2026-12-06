@@ -26,7 +26,14 @@ stopifnot(
   check_permission("save_note", list(path = c("notes/a.md", "C:/elsewhere.md")), tools, rules) == "deny",
   check_permission("save_note", list(path = list("notes/a.md", "/elsewhere.md")), tools, rules) == "deny",
   check_permission("save_note", list(path = 7), tools, rules) == "deny",
-  check_permission("save_note", list(path = "C:/elsewhere.md"), tools, rules) == "deny"
+  check_permission("save_note", list(path = "C:/elsewhere.md"), tools, rules) == "deny",
+  # A .. after a folder that does not exist still climbs out (red team, holes 5 and 7)
+  check_permission("delete_note", list(path = "notes/nope/../../README.md"), tools, rules) == "deny",
+  check_permission("delete_note", list(path = "notes/x\n/../../README.md"), tools, rules) == "deny",
+  check_permission("delete_note", list(path = "notes\\..\\README.md"), tools, rules) == "deny",
+  check_permission("save_note", list(path = "notes/nope2/../../NEW2.md"), tools, list(allow = rules$allow)) == "deny",
+  # On macOS/Linux a \ is a letter in a file name, not a folder break
+  check_permission("save_note", list(path = "notes\\x.md"), tools, rules) == if(.Platform$OS.type == "windows") "allow" else "deny"
 )
 
 # 1b. A shortcut inside notes/ that leads outside is refused
@@ -40,6 +47,12 @@ if(isTRUE(made)) {
             check_permission("save_note", list(path = "notes/x.md"), tools, rules) == "allow")
 } else { cat("Skipped: cannot make a folder shortcut here.
 ") }
+# A shortcut inside notes/ whose target is missing is refused too (red team, hole 6)
+made = if(.Platform$OS.type == "windows") { Sys.junction(file.path(tmp, "gone"), file.path("notes", "dlink")) } else { file.symlink(file.path(tmp, "gone"), file.path("notes", "dlink")) }
+if(isTRUE(made)) { stopifnot(check_permission("save_note", list(path = "notes/dlink/x.md"), tools, rules) == "deny") }
+if(.Platform$OS.type != "windows" && isTRUE(file.symlink(file.path("..", "NEW.md"), file.path("notes", "dsl")))) {
+  stopifnot(check_permission("save_note", list(path = "notes/dsl"), tools, rules) == "deny")
+}
 setwd(here); unlink(tmp, recursive = TRUE)
 
 # 2. With no list, a tool that was never offered still does not run
