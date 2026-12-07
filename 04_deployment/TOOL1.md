@@ -75,7 +75,7 @@ Your submission should include:
 ## ⚠️ Important Notes
 
 - **Deployment Required**: App must be deployed and accessible online. Local-only apps will not receive credit.
-- **If Private Data**: If using private data, you are encouraged to add a basic password authorization screen and provide the password in your submission. (Ask Cursor for help.)
+- **If Private Data**: If using private data, you are encouraged to add a basic password authorization screen and provide the password in your submission. (Ask your AI agent for help.)
 - **AI Warning**: You can use AI - so I expect that the app will be good! :)
 
 ---

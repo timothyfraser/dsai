@@ -10,7 +10,7 @@
 
 Design, implement, and deploy a multi-part AI-powered system that demonstrates your ability to handle complexity and make AI do something interesting **with a database**. Your system must integrate a **Supabase PostgreSQL database**, a **REST API**, a **dashboard app**, and an **AI model** into a working, deployed application.
 
-**Challenge**: Can you handle complexity? Can you use Cursor to learn on the fly? Can you make an AI do something interesting from a database?
+**Challenge**: Can you handle complexity? Can you use an AI agent to learn on the fly? Can you make an AI do something interesting from a database?
 
 **Timeline**: 
 - Prompt released: **see Canvas**
@@ -61,8 +61,8 @@ Design, implement, and deploy a multi-part AI-powered system that demonstrates y
 - **Training materials**: You'll receive training videos and GitHub folders with examples to guide your work
 - **Scope**: Keep your scope narrow and focused. A small system that works is better than a large one that doesn't
 - **Delegation**: If working in a team, divide responsibilities (database, API, dashboard, AI integration, deployment)
-- **Use Cursor**: AI-assisted coding with Cursor is encouraged. 
-- **Use MCP tools!**: Supabase has a very effective MCP server Cursor can access.
+- **Use an AI agent**: AI-assisted coding is encouraged. 
+- **Use MCP tools!**: Supabase has a very effective MCP server your AI agent can access.
 - **Focus on the pipeline**: This challenge is more focused than the hackathon—you must build a specific style of pipeline (database → API → dashboard → AI), but what you build within that structure is up to you
 
 ---

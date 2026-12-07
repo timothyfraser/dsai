@@ -86,7 +86,7 @@ curl -X 'POST' \
 }
 ```
 
-  - Notice also that I customized (with Cursor's help) the Swagger UI's `Descriptions` of response codes. This makes it a lot easier for humans to interpret and debug API response errors. 
+  - Notice also that I customized (with an AI agent's help) the Swagger UI's `Descriptions` of response codes. This makes it a lot easier for humans to interpret and debug API response errors. 
    <img width="1283" height="1188" alt="image" src="https://github.com/user-attachments/assets/21d032cc-bd09-4a92-b260-1a9ee5ceae8c" />
 
 

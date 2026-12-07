@@ -1,6 +1,6 @@
 # 📌 LAB
 
-## Build a Shiny App Using Cursor
+## Build a Shiny App Using an AI Agent
 
 🕒 *Estimated Time: 30 minutes*
 
@@ -8,7 +8,7 @@
 
 ## 📋 Lab Overview
 
-Use Cursor to develop a complete Shiny application (R or Python) that implements your API query from [`LAB_your_good_api_query.md`](../01_query_api/LAB_your_good_api_query.md). This lab demonstrates how to leverage AI assistance for full application development, with minimal manual coding required.
+Use an AI agent to develop a complete Shiny application (R or Python) that implements your API query from [`LAB_your_good_api_query.md`](../01_query_api/LAB_your_good_api_query.md). This lab demonstrates how to leverage AI assistance for full application development, with minimal manual coding required.
 
 ---
 
@@ -22,29 +22,29 @@ Use Cursor to develop a complete Shiny application (R or Python) that implements
   - Shiny documentation (R Shiny docs or Python Shiny/Streamlit docs)
   - Any additional READMEs or documentation that might be helpful
 - [ ] Create a new folder for your Shiny app (e.g., `02_productivity/shiny_app/` or `02_productivity/app/`)
-- [ ] In Cursor, attach all relevant documentation as context:
+- [ ] In your AI agent, attach all relevant documentation as context:
   - Your query script
   - The LAB prompt
   - At least one type of Shiny documentation (required)
   - Any additional helpful documentation (optional but recommended)
 
-### Task 2: Request App Development from Cursor
+### Task 2: Request App Development from Your AI Agent
 
-- [ ] Ask Cursor to create a Shiny app that:
+- [ ] Ask your AI agent to create a Shiny app that:
   - Implements your API query upon user request
   - Has an attractive, modern UI
   - Includes input controls for query parameters (if applicable)
   - Displays results in a clear, formatted way
   - Handles errors gracefully
   - Follows best practices for Shiny app structure
-- [ ] Request that Cursor create all necessary files:
+- [ ] Request that your AI agent create all necessary files:
   - Main app file (`app.R` for R or `app.py` for Python)
   - UI components
   - Server logic
   - Any helper functions or utilities
   - Requirements/dependencies file (`requirements.txt` or `DESCRIPTION`)
-- [ ] Review Cursor's generated code and request any adjustments or improvements
-- [ ] Take screenshots of your entire Cursor conversation showing the development process
+- [ ] Review your AI agent's generated code and request any adjustments or improvements
+- [ ] Take screenshots of your entire AI agent conversation showing the development process
 
 ### Task 3: Test and Refine the Application
 
@@ -61,12 +61,12 @@ Use Cursor to develop a complete Shiny application (R or Python) that implements
   - Successful query execution
   - Results displayed in the UI
   - Any error handling scenarios
-- [ ] If issues arise, use Cursor to fix them (take screenshots of troubleshooting conversations)
+- [ ] If issues arise, use your AI agent to fix them (take screenshots of troubleshooting conversations)
 - [ ] Make any final refinements to improve the app's appearance or functionality
 
 ### Task 4: Document Your Application
 
-- [ ] Ask Cursor to create a `README.md` for your app folder
+- [ ] Ask your AI agent to create a `README.md` for your app folder
 - [ ] Include in the README:
   - Overview of what the app does
   - Installation instructions
@@ -96,7 +96,7 @@ Use Cursor to develop a complete Shiny application (R or Python) that implements
 ## 📤 To Submit
 
 - For credit: Submit:
-  1. Screenshots of your complete Cursor conversation showing the app development process
+  1. Screenshots of your complete AI agent conversation showing the app development process
   2. Screenshots of your running application showing:
      - The app interface
      - Successful query execution

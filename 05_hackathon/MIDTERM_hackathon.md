@@ -57,7 +57,7 @@ Build and deploy a new **AI-powered system** in response to one of three prompts
 
 - **Optional trainings**: Attend optional training sessions on querying AI, building APIs, using Cursor IDE, Supabase, and deploying to Posit Connect
 - **Mentor hours**: Take advantage of mentor check-ins on the evening of Day 1 and the morning of Day 2
-- **Use Cursor**: AI-assisted coding with Cursor is encouraged
+- **Use an AI agent**: AI-assisted coding is encouraged
 - **Scope wisely**: A small system that works is better than a large one that doesn't
 - **Team coordination**: Divide responsibilities and stagger breaks to keep momentum
 - **Focus on working**: The goal is a functional, deployed tool that demonstrates AI integration

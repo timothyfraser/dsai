@@ -86,7 +86,7 @@ Submit a single docx file containing:
 - **RAG OR Tool Calling Required**: You must add at least one of these features. Both can be added if they add value.
 - **Value for Stakeholders**: The new features must add meaningful value—be prepared to explain how in your documentation.
 - **Documentation Quality**: Your app description score depends on creating sufficient documentation. Use AI to help create comprehensive documentation if needed.
-- **If Private Data**: If using private data, you are encouraged to add a basic password authorization screen and provide the password in your submission. (Ask Cursor for help.)
+- **If Private Data**: If using private data, you are encouraged to add a basic password authorization screen and provide the password in your submission. (Ask your AI agent for help.)
 - **AI Warning**: You can use AI - so I expect that the app will be good! :)
 
 ---
