@@ -73,7 +73,7 @@ Submit a single docx file containing:
 - **Production-Ready Focus**: This is about making your app production-ready, not adding new features. Focus on refinement, polish, and validation.
 - **Quality Control**: You must show evidence that your AI prompting works. Implement quality control measures and demonstrate their effectiveness.
 - **Stakeholder Value**: Clearly demonstrate how your app provides value to specific stakeholders.
-- **If Private Data**: If using private data, you are encouraged to add a basic password authorization screen and provide the password in your submission. (Ask Cursor for help.)
+- **If Private Data**: If using private data, you are encouraged to add a basic password authorization screen and provide the password in your submission. (Ask your AI agent for help.)
 - **AI Warning**: You can use AI - so I expect that the app will be good! :)
 
 ---

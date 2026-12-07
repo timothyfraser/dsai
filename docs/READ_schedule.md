@@ -64,9 +64,9 @@
     - **Cursor Browser**
   - ACTIVITIES: **Due: Monday, 2/9, 2026 at 9:00 AM**
     - [**ACTIVITY: Add Documentation to Cursor**](../02_productivity/ACTIVITY_add_documentation_to_cursor.md)
-    - [**ACTIVITY: Use Cursor to Document Your API Query Script**](../02_productivity/ACTIVITY_cursor_documentation.md)
+    - [**ACTIVITY: Use an AI Agent to Document Your API Query Script**](../02_productivity/ACTIVITY_cursor_documentation.md)
     - [**ACTIVITY: Create Custom Cursor Rules for README Formatting**](../02_productivity/ACTIVITY_cursor_rules.md)
-    - [***LAB: Build a Shiny App Using Cursor***](../02_productivity/LAB_cursor_shiny_app.md)
+    - [***LAB: Build a Shiny App Using an AI Agent***](../02_productivity/LAB_cursor_shiny_app.md)
   - ASSIGNMENTS:
     - None
   - **BREAK - 02/14 - 02/17** (February Break)
