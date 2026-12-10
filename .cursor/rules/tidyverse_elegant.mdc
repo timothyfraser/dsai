@@ -3,14 +3,14 @@ description: Elegant tidyverse R—always = not <- (arrows.mdc), native pipe, jo
 alwaysApply: false
 globs:
   - 03_query_ai/**/*.R
-  - 10_data_management/**/*.R
+  - 16_data_management/**/*.R
   - "**/fixer/**/*.R"
   - "*.R"
 ---
 
 # Elegant tidyverse R (scoped paths)
 
-Use this rule when editing R files matched by the globs above (`03_query_ai/`, `10_data_management/`, `**/fixer/**`). For tutorial-style scripts elsewhere, prefer [.cursor/rules/coding_style.mdc](coding_style.mdc).
+Use this rule when editing R files matched by the globs above (`03_query_ai/`, `16_data_management/`, `**/fixer/**`). For tutorial-style scripts elsewhere, prefer [.cursor/rules/coding_style.mdc](coding_style.mdc).
 
 ## Style alignment
 

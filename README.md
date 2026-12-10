@@ -48,49 +48,72 @@ See course details in the [`docs/`](docs/) folder! Includes:
 <!-- book:start -->
 ## 📘 Course book
 
-The course book is live at [https://teach.systems-apps.com/dsai/](https://teach.systems-apps.com/dsai/): 23 modules, each with its page and the kit folder that goes with it.
+The course book is live at [https://teach.systems-apps.com/dsai/](https://teach.systems-apps.com/dsai/): 23 modules, each with its page and the chapter folder that goes with it.
 
-- Module 1: Set up, and query your first API · [page](https://teach.systems-apps.com/dsai/modules/module-01/) · [kit](https://github.com/timothyfraser/dsai/tree/v2027/kit/module-01)
-- Module 2: Productivity with AI · [page](https://teach.systems-apps.com/dsai/modules/module-02/) · [kit](https://github.com/timothyfraser/dsai/tree/v2027/kit/module-02)
-- Module 3: AI as an API, and evals · [page](https://teach.systems-apps.com/dsai/modules/module-03/) · [kit](https://github.com/timothyfraser/dsai/tree/v2027/kit/module-03)
-- Module 4: Deployment · [page](https://teach.systems-apps.com/dsai/modules/module-04/) · [kit](https://github.com/timothyfraser/dsai/tree/v2027/kit/module-04)
-- Module 5: Function calling, agents with tools, and your first MCP server · [page](https://teach.systems-apps.com/dsai/modules/module-05/) · [kit](https://github.com/timothyfraser/dsai/tree/v2027/kit/module-05)
-- Module 6: Data management · [page](https://teach.systems-apps.com/dsai/modules/module-06/) · [kit](https://github.com/timothyfraser/dsai/tree/v2027/kit/module-06)
-- Module 7: RAG: retrieval-augmented generation, and alternatives · [page](https://teach.systems-apps.com/dsai/modules/module-07/) · [kit](https://github.com/timothyfraser/dsai/tree/v2027/kit/module-07)
-- Module 8: Agents: prompts, roles, rules, many agents · [page](https://teach.systems-apps.com/dsai/modules/module-08/) · [kit](https://github.com/timothyfraser/dsai/tree/v2027/kit/module-08)
-- Module 9: Pipelines and cron · [page](https://teach.systems-apps.com/dsai/modules/module-09/) · [kit](https://github.com/timothyfraser/dsai/tree/v2027/kit/module-09)
-- Module 10: AI in the browser · [page](https://teach.systems-apps.com/dsai/modules/module-10/) · [kit](https://github.com/timothyfraser/dsai/tree/v2027/kit/module-10)
-- Module 11: Evaluation · [page](https://teach.systems-apps.com/dsai/modules/module-11/) · [kit](https://github.com/timothyfraser/dsai/tree/v2027/kit/module-11)
-- Module 12: Better user interfaces · [page](https://teach.systems-apps.com/dsai/modules/module-12/) · [kit](https://github.com/timothyfraser/dsai/tree/v2027/kit/module-12)
-- Module 13: Decision support · [page](https://teach.systems-apps.com/dsai/modules/module-13/) · [kit](https://github.com/timothyfraser/dsai/tree/v2027/kit/module-13)
-- Module 14: Hackathon · [page](https://teach.systems-apps.com/dsai/modules/module-14/) · [kit](https://github.com/timothyfraser/dsai/tree/v2027/kit/module-14)
-- Module 15: A bounded autonomous agent over HTTP · [page](https://teach.systems-apps.com/dsai/modules/module-15/) · [kit](https://github.com/timothyfraser/dsai/tree/v2027/kit/module-15)
-- Module 16: Local agents: a small model, a strict contract, a real job · [page](https://teach.systems-apps.com/dsai/modules/module-16/) · [kit](https://github.com/timothyfraser/dsai/tree/v2027/kit/module-16)
-- Module 17: Vision models · [page](https://teach.systems-apps.com/dsai/modules/module-17/) · [kit](https://github.com/timothyfraser/dsai/tree/v2027/kit/module-17)
-- Module 18: Audio models: listen, transcribe, speak · [page](https://teach.systems-apps.com/dsai/modules/module-18/) · [kit](https://github.com/timothyfraser/dsai/tree/v2027/kit/module-18)
-- Module 19: Geo LLMs: addresses, parcels, places · [page](https://teach.systems-apps.com/dsai/modules/module-19/) · [kit](https://github.com/timothyfraser/dsai/tree/v2027/kit/module-19)
-- Module 20: Models on your phone · [page](https://teach.systems-apps.com/dsai/modules/module-20/) · [kit](https://github.com/timothyfraser/dsai/tree/v2027/kit/module-20)
-- Module 21: APIs that sleep: scale to zero · [page](https://teach.systems-apps.com/dsai/modules/module-21/) · [kit](https://github.com/timothyfraser/dsai/tree/v2027/kit/module-21)
-- Module 22: Data architecture: where each piece of data lives · [page](https://teach.systems-apps.com/dsai/modules/module-22/) · [kit](https://github.com/timothyfraser/dsai/tree/v2027/kit/module-22)
-- Module 23: Finale · [page](https://teach.systems-apps.com/dsai/modules/module-23/) · [kit](https://github.com/timothyfraser/dsai/tree/v2027/kit/module-23)
+- Module 1: Set up, and query your first API · [page](https://teach.systems-apps.com/dsai/modules/module-01/) · [folder](https://github.com/timothyfraser/dsai/tree/v2027/01_query_api)
+- Module 2: Productivity with AI · [page](https://teach.systems-apps.com/dsai/modules/module-02/) · [folder](https://github.com/timothyfraser/dsai/tree/v2027/02_productivity)
+- Module 3: AI as an API, and evals · [page](https://teach.systems-apps.com/dsai/modules/module-03/) · [folder](https://github.com/timothyfraser/dsai/tree/v2027/03_query_ai)
+- Module 4: Deployment · [page](https://teach.systems-apps.com/dsai/modules/module-04/) · [folder](https://github.com/timothyfraser/dsai/tree/v2027/07_deployment)
+- Module 5: Function calling, agents with tools, and your first MCP server · [page](https://teach.systems-apps.com/dsai/modules/module-05/) · [folder](https://github.com/timothyfraser/dsai/tree/v2027/06_function_calling)
+- Module 6: Data management · [page](https://teach.systems-apps.com/dsai/modules/module-06/) · [folder](https://github.com/timothyfraser/dsai/tree/v2027/16_data_management)
+- Module 7: RAG: retrieval-augmented generation, and alternatives · [page](https://teach.systems-apps.com/dsai/modules/module-07/) · [folder](https://github.com/timothyfraser/dsai/tree/v2027/12_rag)
+- Module 8: Agents: prompts, roles, rules, many agents · [page](https://teach.systems-apps.com/dsai/modules/module-08/) · [folder](https://github.com/timothyfraser/dsai/tree/v2027/05_agents)
+- Module 9: Pipelines and cron · [page](https://teach.systems-apps.com/dsai/modules/module-09/) · [folder](https://github.com/timothyfraser/dsai/tree/v2027/13_pipelines)
+- Module 10: AI in the browser · [page](https://teach.systems-apps.com/dsai/modules/module-10/) · [folder](https://github.com/timothyfraser/dsai/tree/v2027/91_browser_ai)
+- Module 11: Evaluation · [page](https://teach.systems-apps.com/dsai/modules/module-11/) · [folder](https://github.com/timothyfraser/dsai/tree/v2027/04_evaluation)
+- Module 12: Better user interfaces · [page](https://teach.systems-apps.com/dsai/modules/module-12/) · [folder](https://github.com/timothyfraser/dsai/tree/v2027/92_interfaces)
+- Module 13: Decision support · [page](https://teach.systems-apps.com/dsai/modules/module-13/) · [folder](https://github.com/timothyfraser/dsai/tree/v2027/18_decision_support)
+- Module 14: Hackathon · [page](https://teach.systems-apps.com/dsai/modules/module-14/) · [folder](https://github.com/timothyfraser/dsai/tree/v2027/10_hackathon)
+- Module 15: A bounded autonomous agent over HTTP · [page](https://teach.systems-apps.com/dsai/modules/module-15/) · [folder](https://github.com/timothyfraser/dsai/tree/v2027/93_autonomous_agents)
+- Module 16: Local agents: a small model, a strict contract, a real job · [page](https://teach.systems-apps.com/dsai/modules/module-16/) · [folder](https://github.com/timothyfraser/dsai/tree/v2027/11_local_agents)
+- Module 17: Vision models · [page](https://teach.systems-apps.com/dsai/modules/module-17/) · [folder](https://github.com/timothyfraser/dsai/tree/v2027/14_vision)
+- Module 18: Audio models: listen, transcribe, speak · [page](https://teach.systems-apps.com/dsai/modules/module-18/) · [folder](https://github.com/timothyfraser/dsai/tree/v2027/15_audio)
+- Module 19: Geo LLMs: addresses, parcels, places · [page](https://teach.systems-apps.com/dsai/modules/module-19/) · [folder](https://github.com/timothyfraser/dsai/tree/v2027/17_geo_llms)
+- Module 20: Models on your phone · [page](https://teach.systems-apps.com/dsai/modules/module-20/) · [folder](https://github.com/timothyfraser/dsai/tree/v2027/94_phone_models)
+- Module 21: APIs that sleep: scale to zero · [page](https://teach.systems-apps.com/dsai/modules/module-21/) · [folder](https://github.com/timothyfraser/dsai/tree/v2027/09_scale_to_zero)
+- Module 22: Data architecture: where each piece of data lives · [page](https://teach.systems-apps.com/dsai/modules/module-22/) · [folder](https://github.com/timothyfraser/dsai/tree/v2027/08_data_architecture)
+- Module 23: Finale · [page](https://teach.systems-apps.com/dsai/modules/module-23/) · [folder](https://github.com/timothyfraser/dsai/tree/v2027/19_finale)
 <!-- book:end -->
 
-## 🧱 Course folders (2026)
+## 🧱 Course folders (2027)
 
 - [00_quickstart](00_quickstart/)
 - [01_query_api](01_query_api/)
 - [02_productivity](02_productivity/)
 - [03_query_ai](03_query_ai/)
-- [04_deployment](04_deployment/)
-- [05_hackathon](05_hackathon/)
-- [06_agents](06_agents/)
-- [07_rag](07_rag/)
-- [08_function_calling](08_function_calling/)
-- [09_text_analysis](09_text_analysis/)
-- [10_data_management](10_data_management/)
-- [11_decision_support](11_decision_support/)
-- [12_end](12_end/)
+- [04_evaluation](04_evaluation/)
+- [05_agents](05_agents/)
+- [06_function_calling](06_function_calling/)
+- [07_deployment](07_deployment/)
+- [08_data_architecture](08_data_architecture/)
+- [09_scale_to_zero](09_scale_to_zero/)
+- [10_hackathon](10_hackathon/)
+- [11_local_agents](11_local_agents/)
+- [12_rag](12_rag/)
+- [13_pipelines](13_pipelines/)
+- [14_vision](14_vision/)
+- [15_audio](15_audio/)
+- [16_data_management](16_data_management/)
+- [17_geo_llms](17_geo_llms/)
+- [18_decision_support](18_decision_support/)
+- [19_finale](19_finale/)
+- [91_browser_ai](91_browser_ai/)
+- [92_interfaces](92_interfaces/)
+- [93_autonomous_agents](93_autonomous_agents/)
+- [94_phone_models](94_phone_models/)
 - [docs](docs/)
+
+### Check scripts
+
+Each chapter folder holds the small scripts, check scripts and example files written for that chapter of the course book. The chapter page in the book prints them in full and tells you where to save them. If you cloned this repository, they are already here.
+
+- **A check script** (`check.sh`, `check.py` or `check.mjs`). It runs the chapter's lab or practice checks and prints one line for each, starting with `PASS` or `FAIL`.
+- **A stub mode.** Most check scripts read an environment variable such as `API_STUB=1`, `LLM_STUB=1` or `EDGE_STUB=1`. With it set, the script checks a small example built in, instead of your own work, so you can see every check pass before you start. Where a script also accepts `=bad`, it checks an example broken on purpose, so you can see a failure.
+- **Example files** the chapter's steps use: sample data, a toy project, or a fixture folder.
+
+Every file starts with a comment that names its chapter. Read that comment and the chapter page before you run anything. A chapter whose folder holds only a decision check has no run-it-yourself lab script; the check reads your `DECISION.md`.
+
+The starter projects for a React page over an API are in [`.claude/scaffolds/react-api/`](.claude/scaffolds/react-api/). The starter for your first MCP server is in [`06_function_calling/mcp-server/`](06_function_calling/mcp-server/).
 
 ---
 

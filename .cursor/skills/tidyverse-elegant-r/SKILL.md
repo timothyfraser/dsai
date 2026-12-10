@@ -4,7 +4,7 @@ description: >-
   Write elegant modern tidyverse R for this course repo—always = for assignment (never <-),
   dplyr 1.1+ (join_by, .by), native pipe, explicit library() per file, vectorized
   mutate/case_when, httr2 and purrr possibly/safely, rlang data-mask patterns.
-  Use when editing 03_query_ai, 10_data_management, fixer, or refactoring API/data pipelines.
+  Use when editing 03_query_ai, 16_data_management, fixer, or refactoring API/data pipelines.
 ---
 
 # Tidyverse-elegant R (SYSEN5381 / dsai)

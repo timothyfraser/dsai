@@ -2,7 +2,7 @@
 # Deploy a Python FastAPI app to Posit Connect.
 # =============================================================================
 # WHAT IT DEPLOYS: the FastAPI app in APP_DIR, shipped EXACTLY as your committed
-#   manifest.json describes it. Layout (same as scaffolds/react-api/fastapi):
+#   manifest.json describes it. Layout (same as .claude/scaffolds/react-api/fastapi):
 #     APP_DIR/app.py            your FastAPI app (`app = FastAPI()`)
 #     APP_DIR/requirements.txt  pinned with == versions
 #     APP_DIR/manifest.json     written on YOUR machine, then committed:

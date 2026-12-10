@@ -97,7 +97,7 @@
     - **HOMEWORK 1** (Due: Monday, 2/23, 2026 at 9:00 AM)
 
 
-- [**Module 4: Deploying Apps**](../04_deployment/)
+- [**Module 4: Deploying Apps**](../07_deployment/)
   - DATES: Monday, 2/23 ~ Sunday, 3/1, 2026
   - TOPICS:
     - Intro to **Cloud Infrastructure**
@@ -110,11 +110,11 @@
     - Setting up **DigitalOcean**
     - Deploying your first private app to **DigitalOcean**
   - ACTIVITIES: **Due: Monday, 3/2, 2026 at 9:00 AM**
-    - [**READ: DigitalOcean**](../04_deployment/digitalocean/READ_digitalocean.md)
-    - [**ACTIVITY: Setup DigitalOcean Account**](../04_deployment/digitalocean/ACTIVITY_digitalocean_signup.md)
-    - [**ACTIVITY: Create App Platform with DigitalOcean**](../04_deployment/digitalocean/ACTIVITY_digitalocean_create_app_platform.md)
-    - [**ACTIVITY: Deploy to Posit Cloud Connect**](../04_deployment/positcloudconnect/ACTIVITY_posit_cloud_connect.md)
-    - [**ACTIVITY: Deploy to Posit Connect**](../04_deployment/positconnect/ACTIVITY_posit_connect.md)
+    - [**READ: DigitalOcean**](../07_deployment/digitalocean/READ_digitalocean.md)
+    - [**ACTIVITY: Setup DigitalOcean Account**](../07_deployment/digitalocean/ACTIVITY_digitalocean_signup.md)
+    - [**ACTIVITY: Create App Platform with DigitalOcean**](../07_deployment/digitalocean/ACTIVITY_digitalocean_create_app_platform.md)
+    - [**ACTIVITY: Deploy to Posit Cloud Connect**](../07_deployment/positconnectcloud/ACTIVITY_posit_connect_cloud.md)
+    - [**ACTIVITY: Deploy to Posit Connect**](../07_deployment/positconnect/ACTIVITY_posit_connect_github_actions.md)
   - ASSIGNMENTS:
     - **TOOL 1: App V1** (Due: Monday, 3/2, 2026 at 9:00 AM)
 
@@ -135,7 +135,7 @@
 
 ### PART 2: AGENTS FOR AI
 
-- [**Module 6: Agents and Prompt Engineering**](../06_agents/)
+- [**Module 6: Agents and Prompt Engineering**](../05_agents/)
   - DATES: Monday, 3/9 ~ Sunday, 3/15, 2026
   - TOPICS:
     - **Prompt Engineering** for **AI** Agents
@@ -144,14 +144,14 @@
     - **Multi-Agent Workflows** and Orchestration
     - **Agent Rules** and YAML Configuration
   - ACTIVITIES: **Due: Monday, 3/16, 2026 at 9:00 AM**
-    - [**ACTIVITY: System Prompts and Roles**](../06_agents/ACTIVITY_system_prompts.md)
-    - [**ACTIVITY: Multi-Agent Workflows**](../06_agents/ACTIVITY_multi_agent_workflow.md)
-    - [**ACTIVITY: Agent Rules**](../06_agents/ACTIVITY_agent_rules.md)
-    - [***LAB: Design Effective Prompts for Multi-Agent Systems***](../06_agents/LAB_prompt_design.md)
+    - [**ACTIVITY: System Prompts and Roles**](../05_agents/ACTIVITY_system_prompts.md)
+    - [**ACTIVITY: Multi-Agent Workflows**](../05_agents/ACTIVITY_multi_agent_workflow.md)
+    - [**ACTIVITY: Agent Rules**](../05_agents/ACTIVITY_agent_rules.md)
+    - [***LAB: Design Effective Prompts for Multi-Agent Systems***](../05_agents/LAB_prompt_design.md)
   - ASSIGNMENTS:
     - None
 
-- [**Module 7: Retrieval Augmented Generation**](../07_rag/)
+- [**Module 7: Retrieval Augmented Generation**](../12_rag/)
   - DATES: Monday, 3/16 ~ Sunday, 3/22, 2026
   - TOPICS:
     - What is **RAG**? Why does it work?
@@ -159,21 +159,21 @@
     - **RAG** with **SQLite** Databases
     - **RAG** with **NLP**
   - ACTIVITIES: **Due: Monday, 3/23, 2026 at 9:00 AM**
-    - [**ACTIVITY: Run RAG Scripts**](../07_rag/ACTIVITY_run_rag_scripts.md)
-    - [***LAB: Create Your Own RAG Query***](../07_rag/LAB_custom_rag_query.md)
+    - [**ACTIVITY: Run RAG Scripts**](../12_rag/ACTIVITY_run_rag_scripts.md)
+    - [***LAB: Create Your Own RAG Query***](../12_rag/LAB_custom_rag_query.md)
   - ASSIGNMENTS:
     - None
 
-- [**Module 8: Function Calling with AI**](../08_function_calling/)
+- [**Module 8: Function Calling with AI**](../06_function_calling/)
   - DATES: Monday, 3/23 ~ Sunday, 3/29, 2026
   - TOPICS:
     - What's a **REST API**
     - Writing Your First **Endpoint**
     - **Function Calling** with your local **REST API**
   - ACTIVITIES: **Due: End of Week Before Break (Monday, 3/30, 2026 at 9:00 AM)**
-    - [**ACTIVITY: Function Calling Basics**](../08_function_calling/ACTIVITY_function_calling.md)
-    - [**ACTIVITY: Agents with Tools**](../08_function_calling/ACTIVITY_agents_with_tools.md)
-    - [***LAB: Multi-Agent System with Tools***](../08_function_calling/LAB_multi_agent_with_tools.md)
+    - [**ACTIVITY: Function Calling Basics**](../06_function_calling/ACTIVITY_function_calling.md)
+    - [**ACTIVITY: Agents with Tools**](../06_function_calling/ACTIVITY_agents_with_tools.md)
+    - [***LAB: Multi-Agent System with Tools***](../06_function_calling/LAB_multi_agent_with_tools.md)
   - ASSIGNMENTS:
     - **HOMEWORK 2** (Due: Monday, 4/6, 2026 at 9:00 AM)
     - **TOOL 2: App V2** (Due: Monday, 4/13, 2026 at 9:00 AM, 1 week after HOMEWORK 2)
@@ -188,7 +188,7 @@
 
 ### PART 3: AI FOR DATA SCIENCE
 
-- [**Module 9: AI for Text Analysis**](../09_text_analysis/)
+- [**Module 9: AI for Text Analysis**](../04_evaluation/)
   - DATES: Monday, 4/6 ~ Sunday, 4/12, 2026
   - TOPICS:
     - Intro to **Text Analysis**
@@ -200,7 +200,7 @@
     - **HOMEWORK 2** (Due: Monday, 4/6, 2026 at 9:00 AM)
     - **TOOL 2: App V2** (Due: Monday, 4/13, 2026 at 9:00 AM, 1 week after HOMEWORK 2)
 
-- [**Module 10: AI for Data Management**](../10_data_management/)
+- [**Module 10: AI for Data Management**](../16_data_management/)
   - DATES: Monday, 4/13 ~ Sunday, 4/19, 2026
   - TOPICS:
     - Intro to **Database** Types and **Schemas**
@@ -212,7 +212,7 @@
     - *Activities to be added*
   - ASSIGNMENTS: None
 
-- [**Module 11: AI for Decision-Making**](../11_decision_support/)
+- [**Module 11: AI for Decision-Making**](../18_decision_support/)
   - DATES: Monday, 4/21 ~ Sunday, 4/26, 2026
   - TOPICS:
     - **AI** Prompting for Insights
@@ -227,7 +227,7 @@
   - ASSIGNMENTS: None
 
 
-- [**Module 12: Finale**](../12_end/)
+- [**Module 12: Finale**](../13_pipelines/)
   - DATES: Monday, 4/27 ~ Sunday, 5/5, 2026
   - TOPICS: (You choose! Class will be surveyed on what they want the last week to cover.)
     - Deploying Apps to New Providers

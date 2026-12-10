@@ -41,7 +41,7 @@ locally fails on the server, where the logs are further away.
 The API and the React page deploy separately. Deploy the API first, then set
 `VITE_API_URL` to its address and rebuild the page (Vite bakes the value in at
 build time). `VITE_` values are public JavaScript: never a key. The FastAPI
-Connect mode is `fastapi`, not `api`. Starters: `scaffolds/react-api/`.
+Connect mode is `fastapi`, not `api`. Starters: `.claude/scaffolds/react-api/`.
 
 ## Python (FastAPI)
 

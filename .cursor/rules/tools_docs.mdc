@@ -297,7 +297,7 @@ When creating or editing a TOOL, ensure:
 The footer image path must be adjusted based on file location:
 
 - Files in `docs/`: `![](images/homework.png)`
-- Files one level deep (e.g., `04_deployment/`, `08_function_calling/`): `![](../docs/images/homework.png)`
+- Files one level deep (e.g., `07_deployment/`, `06_function_calling/`): `![](../docs/images/homework.png)`
 - Files two levels deep: `../../docs/images/homework.png`
 - Always use relative path to `docs/images/homework.png`
 

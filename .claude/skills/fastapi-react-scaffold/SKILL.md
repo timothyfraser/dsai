@@ -5,8 +5,8 @@ description: Scaffold a Python FastAPI backend with a React front end for a DSAI
 
 # FastAPI + React scaffold
 
-Start from [`scaffolds/react-api/fastapi/`](../../../scaffolds/react-api/fastapi/) and
-[`scaffolds/react-api/reactfront/`](../../../scaffolds/react-api/reactfront/). Copy them into
+Start from [`.claude/scaffolds/react-api/fastapi/`](../../scaffolds/react-api/fastapi/) and
+[`.claude/scaffolds/react-api/reactfront/`](../../scaffolds/react-api/reactfront/). Copy them into
 your own repo (the API into `api/`, the page into `web/`) rather than editing them in place.
 
 ## Shape

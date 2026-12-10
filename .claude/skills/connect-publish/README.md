@@ -73,7 +73,7 @@ writes a format Actions cannot read.)
 **Shiny for Python**: same, but `rsconnect write-manifest shiny . --entrypoint app:app`.
 
 **plumber or Shiny (R)**: in R, from the app folder (this is what
-`scaffolds/react-api/plumber/manifestme.R` does):
+`.claude/scaffolds/react-api/plumber/manifestme.R` does):
 
 ```r
 rsconnect::writeManifest(appDir = ".")
