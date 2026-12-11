@@ -95,7 +95,7 @@ This playbook is for engineers who use AI to build, not the other way around. Th
 
 **What it is.** Copy a working starter, change it. Do not ask the AI to invent a project layout.
 
-- Copy `scaffolds/react-api/fastapi` or `plumber` into `api/`, and `reactfront` into `web/`. Do not edit `scaffolds/` in place.
+- Copy `.claude/scaffolds/react-api/fastapi` or `plumber` into `api/`, and `reactfront` into `web/`. Do not edit `.claude/scaffolds/` in place.
 - Keep the **four-script contract** in `api/`: `testme`, `manifestme`, `deployme`, `README.md`. One command each, no arguments.
 - Deploy workflows come from `.claude/skills/connect-publish/workflows/`. Copy one to `.github/workflows/`. Steps are in `.claude/skills/connect-publish/README.md`.
 - Blank `SPEC.md`, `CONTRACT.yaml`, `CLAUDE.md`, `AGENTS.md` for a fresh repo are in `.claude/templates/`.

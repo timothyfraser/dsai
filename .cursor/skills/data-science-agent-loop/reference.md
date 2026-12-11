@@ -49,7 +49,7 @@ tool_one = function() {
 }
 ```
 
-Single round with tools: build `messages`, then call your `llm_chat_once(..., tools = tool_one())` (see [`10_data_management/fixer/functions.R`](../../../10_data_management/fixer/functions.R)).
+Single round with tools: build `messages`, then call your `llm_chat_once(..., tools = tool_one())` (see [`16_data_management/fixer/functions.R`](../../../16_data_management/fixer/functions.R)).
 
 ## Python — one tool definition
 

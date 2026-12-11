@@ -2,11 +2,11 @@
 # Deploy an R plumber API to Posit Connect.
 # =============================================================================
 # WHAT IT DEPLOYS: the plumber API in APP_DIR, shipped EXACTLY as your committed
-#   manifest.json describes it. Layout (same as scaffolds/react-api/plumber):
+#   manifest.json describes it. Layout (same as .claude/scaffolds/react-api/plumber):
 #     APP_DIR/plumber.R       your API
 #     APP_DIR/manifest.json   written on YOUR machine, then committed. In R:
 #                             rsconnect::writeManifest(appDir = ".")
-#                             (that is all scaffolds/react-api/plumber/manifestme.R does)
+#                             (that is all .claude/scaffolds/react-api/plumber/manifestme.R does)
 #   Re-write and re-commit the manifest every time you add or update a package.
 # REPO SECRETS (Settings > Secrets and variables > Actions):
 #   CONNECT_SERVER, CONNECT_API_KEY -- from your instructor. Never commit them.

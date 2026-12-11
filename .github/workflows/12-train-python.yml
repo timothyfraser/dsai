@@ -44,8 +44,8 @@ jobs:
               echo "File not found yet (skip): $FILE"
             fi
           }
-          check_size_mb "12_end/data/modelpy.json" 95
-          check_size_mb "12_end/data/validationpy.json" 95
+          check_size_mb "13_pipelines/data/modelpy.json" 95
+          check_size_mb "13_pipelines/data/validationpy.json" 95
 
       - name: SETUP PYTHON
         uses: actions/setup-python@v5
@@ -56,7 +56,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/.cache/pip
-          key: ${{ runner.os }}-pip-train-${{ hashFiles('.github/workflows/12-train-python.yml', '12_end/02_train_model.py') }}
+          key: ${{ runner.os }}-pip-train-${{ hashFiles('.github/workflows/12-train-python.yml', '13_pipelines/02_train_model.py') }}
           restore-keys: |
             ${{ runner.os }}-pip-train-
             ${{ runner.os }}-pip-
@@ -65,14 +65,14 @@ jobs:
         run: pip install pandas xgboost numpy
 
       - name: RUN TRAINING SCRIPT
-        working-directory: 12_end
+        working-directory: 13_pipelines
         run: python 02_train_model.py
 
       - name: COMMIT CHANGES
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add 12_end/data/modelpy.json 12_end/data/validationpy.json
+          git add 13_pipelines/data/modelpy.json 13_pipelines/data/validationpy.json
           if git diff --cached --quiet; then
             echo "No changes to commit."
           else

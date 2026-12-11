@@ -74,11 +74,12 @@ Load a resource only when you reach its row. Read long files by section, never w
 |---|---|
 | start, claim or finish any task | skill `.claude/skills/contract-ledger/SKILL.md` |
 | write or accept ANY logic code (a calculation, a parser, a model call) | skill `.claude/skills/logic-first-steering/SKILL.md` (before the first line) |
-| run a `kit/module-NN` check script, or read its PASS/FAIL lines | skill `.claude/skills/kit-checks/SKILL.md` |
-| pick a starter for the tool | `scaffolds/react-api/`: copy `fastapi/` or `plumber/` into `api/`, and `reactfront/` into `web/` |
+| run a chapter folder `NN_name/` check script, or read its PASS/FAIL lines | skill `.claude/skills/kit-checks/SKILL.md` |
+| answer "where is X" or "what is in this chapter" (folder, site page, checks) | `.claude/skills/superagent/reference/course-map.md`, then open the folder it names |
+| pick a starter for the tool | `.claude/scaffolds/react-api/`: copy `fastapi/` or `plumber/` into `api/`, and `reactfront/` into `web/` |
 | build a Python API, maybe with React | skill `.claude/skills/fastapi-react-scaffold/SKILL.md` |
 | build an R API, maybe with React | skill `.claude/skills/plumber-react-scaffold/SKILL.md` |
-| write the README a classmate can follow (P-07) | the starter READMEs in `scaffolds/react-api/`: what it is, the routes, how to run it |
+| write the README a classmate can follow (P-07) | the starter READMEs in `.claude/scaffolds/react-api/`: what it is, the routes, how to run it |
 | deploy to Posit Connect (P-06) | skill `.claude/skills/connect-publish/SKILL.md`; workflows in `.claude/skills/connect-publish/workflows/` |
 | deploy more than once, from CI, or with shared keys | skill `.claude/skills/posit-dlc/SKILL.md` |
 | set up or pull from Open Design (only if the team uses it) | skills `.claude/skills/od-setup/SKILL.md`, `.claude/skills/od-pull/SKILL.md` |

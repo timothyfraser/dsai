@@ -44,8 +44,8 @@ jobs:
               echo "File not found yet (skip): $FILE"
             fi
           }
-          check_size_mb "12_end/data/modelr.json" 95
-          check_size_mb "12_end/data/validationr.json" 95
+          check_size_mb "13_pipelines/data/modelr.json" 95
+          check_size_mb "13_pipelines/data/validationr.json" 95
 
       - name: SETUP R
         uses: r-lib/actions/setup-r@v2
@@ -57,7 +57,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ${{ env.R_LIBS_USER }}
-          key: ${{ runner.os }}-r-lib-train-${{ hashFiles('.github/workflows/12-train-r.yml', '12_end/02_train_model.R') }}
+          key: ${{ runner.os }}-r-lib-train-${{ hashFiles('.github/workflows/12-train-r.yml', '13_pipelines/02_train_model.R') }}
           restore-keys: |
             ${{ runner.os }}-r-lib-train-
             ${{ runner.os }}-r-lib-
@@ -73,14 +73,14 @@ jobs:
             any::xgboost
 
       - name: RUN TRAINING SCRIPT
-        working-directory: 12_end
+        working-directory: 13_pipelines
         run: Rscript 02_train_model.R
 
       - name: COMMIT CHANGES
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add 12_end/data/modelr.json 12_end/data/validationr.json
+          git add 13_pipelines/data/modelr.json 13_pipelines/data/validationr.json
           if git diff --cached --quiet; then
             echo "No changes to commit."
           else

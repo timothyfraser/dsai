@@ -1,0 +1,4 @@
+monitor_id,hour_start_utc,vehicles_total,n_minutes
+ARL_203,2026-11-05T07:00:00Z,412,60
+ARL_203,2026-11-05T08:00:00Z,388,60
+ARL_203,2026-11-05T09:00:00Z,,0

@@ -5,8 +5,8 @@ description: Scaffold an R plumber backend with a React front end for a DSAI mod
 
 # plumber + React scaffold
 
-Start from [`scaffolds/react-api/plumber/`](../../../scaffolds/react-api/plumber/) and
-[`scaffolds/react-api/reactfront/`](../../../scaffolds/react-api/reactfront/). Copy them into
+Start from [`.claude/scaffolds/react-api/plumber/`](../../scaffolds/react-api/plumber/) and
+[`.claude/scaffolds/react-api/reactfront/`](../../scaffolds/react-api/reactfront/). Copy them into
 your own repo (the API into `api/`, the page into `web/`) rather than editing them in place.
 
 ## Shape

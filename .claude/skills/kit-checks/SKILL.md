@@ -1,18 +1,18 @@
 ---
 name: kit-checks
-description: How to run and read the check scripts in kit/module-NN (check.sh, check.py, check.mjs). Each prints one PASS or FAIL line per check and exits 1 on any FAIL. Covers the stub modes (API_STUB=1, LLM_STUB=1, EDGE_STUB=1, AGENT_STUB=1 and the others), the =bad runs that are broken on purpose, and what to do with a FAIL. Use when someone asks to run a module check, reads a PASS/FAIL line, or wants to see a check fail on purpose.
+description: How to run and read the check scripts in each chapter folder, NN_name/ (check.sh, check.py, check.mjs). Each prints one PASS or FAIL line per check and exits 1 on any FAIL. Covers the stub modes (API_STUB=1, LLM_STUB=1, EDGE_STUB=1, AGENT_STUB=1 and the others), the =bad runs that are broken on purpose, and what to do with a FAIL. Use when someone asks to run a module check, reads a PASS/FAIL line, or wants to see a check fail on purpose.
 ---
 
 # Running the kit's check scripts
 
-`kit/README.md` explains the folder. This skill is how to run one and read what it says. Every
-module folder `kit/module-NN/` has a check script: `check.sh`, `check.py` or `check.mjs`. Read the
+The root `README.md` explains the folders. This skill is how to run one and read what it says. Every
+chapter folder `NN_name/` has a check script: `check.sh`, `check.py` or `check.mjs`. Read the
 comment at the top of the script first; it names the module and prints the exact usage.
 
 ## What a run looks like
 
 One line per check, starting with `PASS` or `FAIL`, then a short reason in brackets, then a
-summary line. Real output from `API_STUB=1 bash kit/module-04/check.sh`:
+summary line. Real output from `API_STUB=1 bash 07_deployment/check.sh`:
 
 ```
 PASS  C3 /health answers 200  (got 200)
@@ -52,7 +52,7 @@ Not every script has every variable: open the script and read its header.
 
 Where a script accepts `bad` (for example `REPORT_STUB=bad`, `CONTRACT_STUB=bad`, `LLM_STUB=bad`,
 `AGENT_STUB=bad`), it checks an example that was broken on purpose so you can see what a FAIL
-looks like and which line names the problem. Real output from `REPORT_STUB=bad bash kit/module-03/check.sh`:
+looks like and which line names the problem. Real output from `REPORT_STUB=bad bash 03_query_ai/check.sh`:
 
 ```
 FAIL  C3 runs/ holds at least 10 saved runs  (found 6)
@@ -64,15 +64,15 @@ FAIL  C2 every run uses the same field labels  (missing ['run_03.txt:Count'])
 Run the `=1` version first (all PASS), then the `=bad` version (several FAIL), then your own. Only a
 script you have watched fail can be trusted when it says PASS.
 
-The bad example folder (for example `kit/module-03/example_bad`) holds a fake key-shaped string on
+The bad example folder (for example `03_query_ai/example_bad`) holds a fake key-shaped string on
 purpose, to trigger the key check. Do not copy it, and do not "fix" it.
 
 ## Running it on your own work
 
 ```bash
-bash kit/module-04/check.sh                            # your API, from API_URL and APP_URL
-API_URL=https://your-server/your-api APP_URL=https://your-server/your-app bash kit/module-04/check.sh
-bash kit/module-03/check.sh path/to/your/folder        # a folder argument, where the header says so
+bash 07_deployment/check.sh                            # your API, from API_URL and APP_URL
+API_URL=https://your-server/your-api APP_URL=https://your-server/your-app bash 07_deployment/check.sh
+bash 03_query_ai/check.sh path/to/your/folder        # a folder argument, where the header says so
 ```
 
 Run from the repo root or from the module folder; the scripts `cd` to their own folder. They use only

@@ -147,9 +147,9 @@ examples or templates you like and hand them to the agent.
 
 | You want to build… | Starter |
 |---|---|
-| 🐍 a Python API | [`scaffolds/react-api/fastapi/`](../scaffolds/react-api/fastapi/) |
-| 📐 an R API | [`scaffolds/react-api/plumber/`](../scaffolds/react-api/plumber/) |
-| 🖥️ a React page | [`scaffolds/react-api/reactfront/`](../scaffolds/react-api/reactfront/) |
+| 🐍 a Python API | [`.claude/scaffolds/react-api/fastapi/`](../.claude/scaffolds/react-api/fastapi/) |
+| 📐 an R API | [`.claude/scaffolds/react-api/plumber/`](../.claude/scaffolds/react-api/plumber/) |
+| 🖥️ a React page | [`.claude/scaffolds/react-api/reactfront/`](../.claude/scaffolds/react-api/reactfront/) |
 
 Blank SPEC and CONTRACT copies: [`.claude/templates/`](../.claude/templates/README.md).
 

@@ -292,7 +292,7 @@ When creating or editing a HOMEWORK, ensure:
 The footer image path must be adjusted based on file location:
 
 - Files in `docs/`: `![](prep/icons.png)`
-- Files one level deep (e.g., `04_deployment/digitalocean/`): `![](../../docs/prep/icons.png)`
+- Files one level deep (e.g., `07_deployment/digitalocean/`): `![](../../docs/prep/icons.png)`
 - Files two levels deep: `../../../docs/prep/icons.png`
 - Always use relative path to `docs/prep/icons.png`
 

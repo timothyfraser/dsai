@@ -2,7 +2,7 @@
 # Build a Vite (React) front end and deploy it to Posit Connect as a STATIC site.
 # =============================================================================
 # WHAT IT DEPLOYS: the built `dist/` folder of the Vite app in APP_DIR. Layout
-#   (same as scaffolds/react-api/reactfront):
+#   (same as .claude/scaffolds/react-api/reactfront):
 #     APP_DIR/package.json        with a "build" script (vite build)
 #     APP_DIR/package-lock.json   commit it -- `npm ci` refuses to run without it
 #     APP_DIR/index.html, src/    your app
@@ -11,7 +11,7 @@
 # REPO SECRETS (Settings > Secrets and variables > Actions):
 #   CONNECT_SERVER, CONNECT_API_KEY -- from your instructor. Never commit them.
 # WHAT TO EDIT: the `env:` block below. APP_DIR is the folder holding
-#   package.json (e.g. web or scaffolds/react-api/reactfront). VITE_API_URL is your
+#   package.json (e.g. web or .claude/scaffolds/react-api/reactfront). VITE_API_URL is your
 #   deployed API's address, baked into the build at build time. It is
 #   public: anything named VITE_ is readable by every visitor. Never a key.
 #   Deploy the API first, then set this and rebuild.

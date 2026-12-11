@@ -4,26 +4,26 @@
 **/_pycache_
 docs/.prep/.canvas
 03_query_ai/05_reporting_report.*
-08_function_calling/mcp_plumber/rsconnect/
-08_function_calling/mcp_fastapi/rsconnect/
-08_function_calling/mcp_fastapi/rsconnect-python/
+06_function_calling/mcp_plumber/rsconnect/
+06_function_calling/mcp_fastapi/rsconnect/
+06_function_calling/mcp_fastapi/rsconnect-python/
 **/rsconnect/
 **/**/rsconnect/
 # Local Pi model config may contain pasted API keys — never commit
-10_data_management/pi/models.json
+16_data_management/pi/models.json
 node_modules/
-10_data_management/pi/.env
-10_data_management/agentpy/.env
-10_data_management/agentpy/logs/*
-!10_data_management/agentpy/logs/.gitkeep
-10_data_management/agentr/.env
-10_data_management/agentr/logs/*
-!10_data_management/agentr/logs/.gitkeep
-10_data_management/fixer/.env
+16_data_management/pi/.env
+93_autonomous_agents/agentpy/.env
+93_autonomous_agents/agentpy/logs/*
+!93_autonomous_agents/agentpy/logs/.gitkeep
+93_autonomous_agents/agentr/.env
+93_autonomous_agents/agentr/logs/*
+!93_autonomous_agents/agentr/logs/.gitkeep
+16_data_management/fixer/.env
 z/
-10_data_management/agentpy/rsconnect-python/
-10_data_management/agentr/rsconnect/
-10_data_management/agentpy/rsconnect-python/agentpy.json
-10_data_management/agentr/rsconnect/agentr.json
-# Notes saved by 08_function_calling/05_permissions
+93_autonomous_agents/agentpy/rsconnect-python/
+93_autonomous_agents/agentr/rsconnect/
+93_autonomous_agents/agentpy/rsconnect-python/agentpy.json
+93_autonomous_agents/agentr/rsconnect/agentr.json
+# Notes saved by 06_function_calling/05_permissions
 /notes/

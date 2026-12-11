@@ -9,7 +9,7 @@
 # The checks:
 #   1. every .claude/skills/*/SKILL.md has a name and a description under 1,024 characters
 #   2. opencode.json parses as JSON
-#   3. no key-shaped string anywhere under the repo, except kit/module-03/example_bad
+#   3. no key-shaped string anywhere under the repo, except 03_query_ai/example_bad
 #   4. the command tables in CLAUDE.md and AGENTS.md are identical
 #   5. none of the strings that belong to other courses or to the instructor's private
 #      repo appear anywhere in the bundle
@@ -83,9 +83,9 @@ except (OSError, ValueError) as err:
 # pins a commit; neither is a key.
 PREFIXED = re.compile(r"\bsk-[A-Za-z0-9_-]{20,}|\bAKIA[0-9A-Z]{16}\b|\bghp_[A-Za-z0-9]{20,}")
 HEXRUN = re.compile(r"(?<![@0-9a-fA-F])[0-9a-fA-F]{32,}(?![0-9a-fA-F])")
-EXEMPT = ROOT / "kit" / "module-03" / "example_bad"
+EXEMPT = ROOT / "03_query_ai" / "example_bad"
 BINARY = {".png", ".jpg", ".jpeg", ".gif", ".pdf", ".zip", ".gz", ".ico", ".woff", ".woff2"}
-BUNDLE = [".claude", ".opencode", "opencode.json", "CLAUDE.md", "AGENTS.md", "scaffolds/react-api", "tools",
+BUNDLE = [".claude", ".opencode", "opencode.json", "CLAUDE.md", "AGENTS.md", ".claude/scaffolds/react-api", "tools",
           "docs/agents.md", "docs/model-ladder.md", "docs/opencode.md", "docs/prompts-starter.md", "docs/start.md"]
 bundle_files = set()
 for rel in BUNDLE:
@@ -101,7 +101,7 @@ for p in files_under(ROOT):
     bad = PREFIXED.search(text) or (p in bundle_files and p.name != "manifest.json" and HEXRUN.search(text))
     if bad:
         hits.append(str(p.relative_to(ROOT)))
-check("no key-shaped string under the repo (kit/module-03/example_bad excepted)", not hits, ", ".join(hits[:8]))
+check("no key-shaped string under the repo (03_query_ai/example_bad excepted)", not hits, ", ".join(hits[:8]))
 
 # 4. COMMAND TABLES ###################################
 

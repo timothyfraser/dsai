@@ -36,28 +36,28 @@ alwaysApply: false
 - **HOMEWORK 1**: Monday, February 23, 2026 at 9:00 AM (same date as module)
 
 ### Module 4: Deploying Apps
-- **Folder**: `04_deployment`
+- **Folder**: `07_deployment`
 - **Date Range**: Monday, 2/23 ~ Sunday, 3/1, 2026
 - **Due Date**: Monday, March 2, 2026 at 9:00 AM
 - **TOOL 1 (App V1)**: Monday, March 2, 2026 at 9:00 AM (same date as module)
 
 ### Module 5: AI Systems Hackathon
-- **Folder**: `05_hackathon`
+- **Folder**: `10_hackathon`
 - **Date**: Friday, March 6, 3:30 PM EST - Saturday, March 7, 3:30 PM EST
 - **Note**: NO HOMEWORK THIS WEEKEND - date cannot change
 
 ### Module 6: Agents and Prompt Engineering
-- **Folder**: `06_agents`
+- **Folder**: `05_agents`
 - **Date Range**: Monday, 3/9 ~ Sunday, 3/15, 2026
 - **Due Date**: Monday, March 16, 2026 at 9:00 AM
 
 ### Module 7: Retrieval Augmented Generation
-- **Folder**: `07_rag`
+- **Folder**: `12_rag`
 - **Date Range**: Monday, 3/16 ~ Sunday, 3/22, 2026
 - **Due Date**: Monday, March 23, 2026 at 9:00 AM
 
 ### Module 8: Function Calling with AI
-- **Folder**: `08_function_calling`
+- **Folder**: `06_function_calling`
 - **Date Range**: Monday, 3/23 ~ Sunday, 3/29, 2026
 - **Due Date**: Monday, March 30, 2026 at 9:00 AM (activities due end of week before break)
 - **HOMEWORK 2**: Monday, April 6, 2026 at 9:00 AM (due after spring break)
@@ -67,24 +67,24 @@ alwaysApply: false
 - **BREAK**: 03/28 - 04/05 (Spring Break)
 
 ### Module 9: AI for Text Analysis
-- **Folder**: `09_text_analysis`
+- **Folder**: `04_evaluation`
 - **Date Range**: Monday, 4/6 ~ Sunday, 4/12, 2026
 - **Due Date**: Monday, April 13, 2026 at 9:00 AM
 - **HOMEWORK 2**: Monday, April 6, 2026 at 9:00 AM (also listed under Module 8)
 - **TOOL 2 (App V2)**: Monday, April 13, 2026 at 9:00 AM (also listed under Module 8)
 
 ### Module 10: AI for Data Management
-- **Folder**: `10_data_management`
+- **Folder**: `16_data_management`
 - **Date Range**: Monday, 4/13 ~ Sunday, 4/19, 2026
 - **Due Date**: Monday, April 20, 2026 at 9:00 AM
 
 ### Module 11: AI for Decision-Making
-- **Folder**: `11_decision_support`
+- **Folder**: `18_decision_support`
 - **Date Range**: Monday, 4/21 ~ Sunday, 4/26, 2026
 - **Due Date**: Monday, April 26, 2026 at 9:00 AM
 
 ### Module 12: Finale
-- **Folder**: `12_end`
+- **Folder**: `13_pipelines`
 - **Date Range**: Monday, 4/27 ~ Sunday, 5/5, 2026
 - **Due Date**: N/A (special topics module)
 - **TOOL 3 (App V3 / Presentation)**: Monday, May 4, 2026 at 9:00 AM (fixed date)

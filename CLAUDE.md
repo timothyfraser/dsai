@@ -66,15 +66,15 @@ commands in OpenCode ([`.opencode/commands/`](.opencode/commands/)); elsewhere, 
 
 A **React page over an API**: the API (FastAPI or plumber, the student's choice) does the work and holds
 any key; the page only shows the result. Two pieces of content on Posit Connect: the API, then the page.
-Module check scripts live in `kit/module-NN/` ([`kit/README.md`](kit/README.md)).
+Module check scripts live in `NN_name/` ([`README.md`](README.md)).
 
 ## Repo map
 
 ```
 SPEC.md, CONTRACT.yaml   your project's spec and task ledger (copy blanks from .claude/templates/)
 CLAUDE.md, AGENTS.md     this file, and its mirror
-kit/                     check scripts and examples, one folder per module
-scaffolds/react-api/     starters: fastapi, plumber, reactfront - copy into api/ and web/
+NN_name/                 check scripts and examples, one folder per module
+.claude/scaffolds/react-api/     starters: fastapi, plumber, reactfront - copy into api/ and web/
 .claude/skills/          superagent/ (the router) and the skills it loads; connect-publish holds
                          the deploy workflows, posit-dlc the deploy life cycle
 .claude/agents/          Claude Code subagents: implementer, logic-reviewer
