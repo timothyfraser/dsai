@@ -52,7 +52,7 @@ if (file.exists(env_path)) {
 
 LLM_BASE_URL = Sys.getenv("LLM_BASE_URL", unset = "https://generativelanguage.googleapis.com/v1beta/openai")
 GEMINI_API_KEY = Sys.getenv("GEMINI_API_KEY", unset = "")
-LLM_MODEL = Sys.getenv("LLM_MODEL", unset = "gemini-flash-lite-latest")
+LLM_MODEL = Sys.getenv("LLM_MODEL", unset = "gemini-4-hydrogen")
 cat("☁️  LLM: base URL = ", LLM_BASE_URL, "\n", sep = "")
 cat("   model  = ", LLM_MODEL, "\n\n", sep = "")
 

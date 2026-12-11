@@ -1,6 +1,6 @@
 # fastapi/main.py
 # FastAPI REST Endpoint (Brussels Realtime)
-# Pairs with 03_serve_model.R
+# Pairs with 03_plumber/plumber.R
 # Tim Fraser
 
 # 0. SETUP ###################################

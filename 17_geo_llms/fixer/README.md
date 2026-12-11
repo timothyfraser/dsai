@@ -20,7 +20,7 @@ Hands-on write-ups: **[`ACTIVITY_fixer_csv.md`](../ACTIVITY_fixer_csv.md)** and 
 **Both tracks**
 
 - A free **Gemini** API key from https://aistudio.google.com/app/apikey and a **tool-capable** model for the batched scripts (same pattern as [`../../93_autonomous_agents/agentr/`](../../93_autonomous_agents/agentr/)). The free tier may use your prompts to improve Google's products, so send only public or made-up data.
-- Copy `.env.example` to `.env` in this folder (or set env vars in your shell) with `GEMINI_API_KEY`, `LLM_BASE_URL`, `LLM_MODEL`
+- Copy `.env.example` to `.env` in this folder (or set env vars in your shell) with `GEMINI_API_KEY` and `LLM_BASE_URL`. Each script names its own free Gemini model (one line near the top), because the free tier counts requests per minute for each model. Set `LLM_MODEL` to override all four
 - To run on your own computer instead: `LLM_BASE_URL=http://localhost:11434/v1` and `LLM_MODEL=granite4:3b` (no key needed)
 
 ## Run order

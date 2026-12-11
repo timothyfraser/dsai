@@ -135,7 +135,7 @@ PS C:\Users\tmf77\courses\SYSEN5381\dsai\16_data_management\fixer> python fixer_
    ✅ .env read from fixer folder.
 
 ☁️  LLM: base URL = https://generativelanguage.googleapis.com/v1beta/openai
-   model  = gemini-flash-lite-latest
+   model  = gemini-4-hydrogen
 
 📊 ROWS_PER_BATCH = 10
 📊 FIXER_CHUNK_WORKERS = 1
@@ -219,7 +219,7 @@ PS C:\Users\tmf77\courses\SYSEN5381\dsai\16_data_management\fixer> python fixer_
    ✅ .env read from fixer folder.
 
 ☁️  LLM: base URL = https://generativelanguage.googleapis.com/v1beta/openai
-   model  = gemini-flash-lite-latest
+   model  = gemini-3.5-flash-lite
 
 📊 ROWS_PER_BATCH = 10 (env ROWS_PER_BATCH)
 📊 FIXER_CHUNK_WORKERS = 1 (env FIXER_CHUNK_WORKERS)
