@@ -26,7 +26,7 @@ python -m shiny run app.py
 
 ```bash
 # From the project root
-./04_deployment/positconnectcloud/shinypyauth/testme.sh
+./07_deployment/positconnectcloud/shinypyauth/testme.sh
 
 # Or directly
 cd 07_deployment/positconnectcloud/shinypyauth

@@ -47,7 +47,7 @@ pip install -r requirements.txt
 
 ```bash
 # From the project root
-./04_deployment/login/shinypy_supabase/testme.sh
+./07_deployment/login/shinypy_supabase/testme.sh
 
 # Or directly
 cd 07_deployment/login/shinypy_supabase

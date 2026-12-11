@@ -49,7 +49,7 @@ cat("   ✅ Packages ready.\n\n")
 
 cat("📁 Resolving fixer folder and paths ...\n")
 REPO = stringr::str_extract(getwd(), ".*dsai")
-FIXER_ROOT = paste0(REPO, "/10_data_management/fixer")
+FIXER_ROOT = paste0(REPO, "/17_geo_llms/fixer")
 setwd(FIXER_ROOT)
 cat("   📍 FIXER_ROOT: ", FIXER_ROOT, "\n", sep = "")
 
