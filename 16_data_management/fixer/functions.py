@@ -103,12 +103,12 @@ def llm_chat_once(
     return {"content": content, "message": msg, "raw": data}
 
 
-def llm_settings() -> tuple[str, str, str]:
-    """Read LLM_BASE_URL, LLM_MODEL and the key. A localhost base URL needs no key (sends Bearer ollama)."""
+def llm_settings(model: str = "gemini-flash-lite-latest") -> tuple[str, str, str]:
+    """Read LLM_BASE_URL, LLM_MODEL and the key. Each script passes its own default model; LLM_MODEL overrides it. A localhost base URL needs no key (sends Bearer ollama)."""
     base = os.environ.get(
         "LLM_BASE_URL", "https://generativelanguage.googleapis.com/v1beta/openai"
     ).strip()
-    model = os.environ.get("LLM_MODEL", "gemini-flash-lite-latest").strip()
+    model = os.environ.get("LLM_MODEL", model).strip()
     if base.startswith(("http://localhost", "http://127.0.0.1")):
         key = "ollama"
     else:

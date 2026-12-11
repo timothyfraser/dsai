@@ -52,7 +52,7 @@ else:
     print("   (no .env in fixer folder; using environment variables)")
 print("   ✅ Environment ready.\n")
 
-LLM_BASE_URL, LLM_MODEL, LLM_API_KEY = llm_settings()
+LLM_BASE_URL, LLM_MODEL, LLM_API_KEY = llm_settings(model="gemini-flash-lite-latest")
 print(f"☁️  Model API: base URL = {LLM_BASE_URL}")
 print(f"   model  = {LLM_MODEL}")
 
