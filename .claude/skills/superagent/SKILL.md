@@ -75,6 +75,7 @@ Load a resource only when you reach its row. Read long files by section, never w
 | start, claim or finish any task | skill `.claude/skills/contract-ledger/SKILL.md` |
 | write or accept ANY logic code (a calculation, a parser, a model call) | skill `.claude/skills/logic-first-steering/SKILL.md` (before the first line) |
 | run a chapter folder `NN_name/` check script, or read its PASS/FAIL lines | skill `.claude/skills/kit-checks/SKILL.md` |
+| answer "where is X" or "what is in this chapter" (folder, site page, checks) | `.claude/skills/superagent/reference/course-map.md`, then open the folder it names |
 | pick a starter for the tool | `.claude/scaffolds/react-api/`: copy `fastapi/` or `plumber/` into `api/`, and `reactfront/` into `web/` |
 | build a Python API, maybe with React | skill `.claude/skills/fastapi-react-scaffold/SKILL.md` |
 | build an R API, maybe with React | skill `.claude/skills/plumber-react-scaffold/SKILL.md` |

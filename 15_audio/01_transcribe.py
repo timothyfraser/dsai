@@ -23,7 +23,7 @@ import time  # for timing each transcription
 ## 0.2 Settings ###################################
 
 # Run this script from the top of the course repo, so the audio path resolves.
-AUDIO_PATH = os.getenv("AUDIO_PATH", "06_agents/06_jfk.wav")
+AUDIO_PATH = os.getenv("AUDIO_PATH", "15_audio/06_jfk.wav")
 
 # Whisper comes in sizes: tiny, base, small, medium, large.
 # Bigger is more accurate and slower. ".en" models only know English, and are a bit better at it.
@@ -37,7 +37,7 @@ def transcribe(audio_path, model_size=WHISPER_MODEL):
     """Return the words spoken in an audio file, as one string."""
 
     # Testing values
-    # audio_path = "06_agents/06_jfk.wav"
+    # audio_path = "15_audio/06_jfk.wav"
     # model_size = "base.en"
 
     if not os.path.exists(audio_path):
@@ -60,7 +60,7 @@ def transcribe(audio_path, model_size=WHISPER_MODEL):
 
 # 2. EXAMPLE: JOHN F KENNEDY SPEECH CLIP #################################
 
-# Same clip as 06_agents/06_alms_cloud.py, Example 3.
+# Same clip as 15_audio/06_alms_cloud.py, Example 3.
 start = time.time()
 transcript = transcribe(AUDIO_PATH)
 print(f"\nTime taken: {time.time() - start:.2f} seconds")

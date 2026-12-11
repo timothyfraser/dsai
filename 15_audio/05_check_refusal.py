@@ -8,7 +8,7 @@
 # Stub mode (default) swaps in two fixed model answers, so it proves the rule and the
 # validator, not the model. A stub cannot show that a real model refuses.
 # Live mode runs your omitted-fact recording through your real pipeline:
-#   REFUSAL_LIVE=1 AUDIO_PATH=my_notes/omitted.wav OMITTED_FIELD=location python3 kit/module-18/05_check_refusal.py
+#   REFUSAL_LIVE=1 AUDIO_PATH=my_notes/omitted.wav OMITTED_FIELD=location python3 15_audio/05_check_refusal.py
 # Run from the top of the course repo. Exit code 0 means every check passed.
 
 # 0. SETUP ###################################
@@ -21,7 +21,7 @@ import sys
 import tempfile
 
 KIT_DIR = os.getenv("KIT_DIR", os.path.dirname(os.path.abspath(__file__)))
-AUDIO_PATH = os.getenv("AUDIO_PATH", "06_agents/06_jfk_short.wav")
+AUDIO_PATH = os.getenv("AUDIO_PATH", "15_audio/06_jfk_short.wav")
 LIVE = os.getenv("REFUSAL_LIVE", "") == "1"
 FIELD = os.getenv("OMITTED_FIELD", "location")
 # The values that count as "the note did not say". Add your own words here.

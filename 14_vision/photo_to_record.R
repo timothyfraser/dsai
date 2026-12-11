@@ -13,10 +13,10 @@
 #' A reply that breaks the schema is refused, and no row is written.
 #'
 #' Run it from the top of the course repo, so the image path resolves:
-#'   Rscript photo_to_record.R 06_agents/05_coffeeshop_small.jpg records.csv
+#'   Rscript photo_to_record.R 14_vision/05_coffeeshop_small.jpg records.csv
 #'
 #' No model handy? Set VLM_STUB=1 and the script uses a fixed reply instead.
-#'   VLM_STUB=1 Rscript photo_to_record.R 06_agents/05_coffeeshop_small.jpg records.csv
+#'   VLM_STUB=1 Rscript photo_to_record.R 14_vision/05_coffeeshop_small.jpg records.csv
 #' VLM_STUB=guess and VLM_STUB=mismatch send two broken replies, to show the refusal.
 
 # 0. SETUP ###################################
@@ -31,7 +31,7 @@ library(jsonlite) # for reading the schema and parsing the reply
 # The photo to read, and the CSV to add a row to.
 # You can pass both on the command line instead.
 args = commandArgs(trailingOnly = TRUE)
-IMAGE_PATH = if (length(args) >= 1) args[1] else "06_agents/05_coffeeshop_small.jpg"
+IMAGE_PATH = if (length(args) >= 1) args[1] else "14_vision/05_coffeeshop_small.jpg"
 CSV_PATH = if (length(args) >= 2) args[2] else "records.csv"
 
 # The schema sits next to this script. Edit it to ask for your own fields.

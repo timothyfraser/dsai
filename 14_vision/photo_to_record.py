@@ -12,10 +12,10 @@
 # A reply that breaks the schema is refused, and no row is written.
 #
 # Run it from the top of the course repo, so the image path resolves:
-#   python photo_to_record.py 06_agents/05_coffeeshop_small.jpg records.csv
+#   python photo_to_record.py 14_vision/05_coffeeshop_small.jpg records.csv
 #
 # No model handy? Set VLM_STUB=1 and the script uses a fixed reply instead.
-#   VLM_STUB=1 python photo_to_record.py 06_agents/05_coffeeshop_small.jpg records.csv
+#   VLM_STUB=1 python photo_to_record.py 14_vision/05_coffeeshop_small.jpg records.csv
 # VLM_STUB=guess and VLM_STUB=mismatch send two broken replies, to show the refusal.
 
 # If you haven't already, install these packages...
@@ -38,7 +38,7 @@ import requests  # for HTTP requests
 
 # The photo to read, and the CSV to add a row to.
 # You can pass both on the command line instead.
-image_path = sys.argv[1] if len(sys.argv) > 1 else "06_agents/05_coffeeshop_small.jpg"
+image_path = sys.argv[1] if len(sys.argv) > 1 else "14_vision/05_coffeeshop_small.jpg"
 csv_path = sys.argv[2] if len(sys.argv) > 2 else "records.csv"
 
 # The schema sits next to this script. Edit it to ask for your own fields.

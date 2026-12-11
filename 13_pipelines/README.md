@@ -1,6 +1,6 @@
 ![Banner Image](../docs/images/icons.png)
 
-# README `12_end`
+# README `13_pipelines`
 
 > Module 12 teaches a Brussels traffic pipeline: ingest realtime counts, train a model, serve predictions, and call the endpoint with an AI tool.
 > This module stores data and model artifacts locally in `13_pipelines/data/` and uses day/hour features for prediction.

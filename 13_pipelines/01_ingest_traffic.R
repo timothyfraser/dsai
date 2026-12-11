@@ -5,9 +5,9 @@
 # This cron-friendly script fetches the latest traverse-level vehicle counts from
 # the Brussels traffic API and stores normalized rows in SQLite.
 
-# Run from inside the 12_end/ directory so the paths resolve correctly.
-# Git bash: cd 12_end && Rscript 01_ingest_brussels_traffic_counts_realtime.R
-# Powershell: Set-Location 12_end; Rscript 01_ingest_brussels_traffic_counts_realtime.R
+# Run from inside the 13_pipelines/ directory so the paths resolve correctly.
+# Git bash: cd 13_pipelines && Rscript 01_ingest_brussels_traffic_counts_realtime.R
+# Powershell: Set-Location 13_pipelines; Rscript 01_ingest_brussels_traffic_counts_realtime.R
 
 # 0. SETUP ###################################
 

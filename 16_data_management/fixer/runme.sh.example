@@ -1,5 +1,5 @@
 python fixer_csv.py
->> C:\Users\tmf77\courses\SYSEN5381\dsai\10_data_management\fixer>
+>> C:\Users\tmf77\courses\SYSEN5381\dsai\16_data_management\fixer>
 
 =================================================================
 📋 fixer_csv.py — batched tool calls + ThreadPoolExecutor (OpenAI-compatible chat API)
@@ -9,10 +9,10 @@ python fixer_csv.py
    ✅ Packages ready.
 
 📁 Resolving fixer folder and paths ...
-   📍 FIXER_ROOT: C:\Users\tmf77\courses\SYSEN5381\dsai\10_data_management\fixer
-   📄 Raw data:     C:\Users\tmf77\courses\SYSEN5381\dsai\10_data_management\fixer\data\messy_inventory_raw.csv    
-   💾 Working copy: C:\Users\tmf77\courses\SYSEN5381\dsai\10_data_management\fixer\output\messy_inventory_working.csv
-   📝 Audit log:    C:\Users\tmf77\courses\SYSEN5381\dsai\10_data_management\fixer\output\fix_audit.jsonl
+   📍 FIXER_ROOT: C:\Users\tmf77\courses\SYSEN5381\dsai\16_data_management\fixer
+   📄 Raw data:     C:\Users\tmf77\courses\SYSEN5381\dsai\16_data_management\fixer\data\messy_inventory_raw.csv    
+   💾 Working copy: C:\Users\tmf77\courses\SYSEN5381\dsai\16_data_management\fixer\output\messy_inventory_working.csv
+   📝 Audit log:    C:\Users\tmf77\courses\SYSEN5381\dsai\16_data_management\fixer\output\fix_audit.jsonl
 
 🔐 Loading .env ...
    ✅ .env read from fixer folder.
@@ -105,7 +105,7 @@ python fixer_csv.py
 -----------------------------------------------------------------
 💾 Step 4 — Writing final working table
 -----------------------------------------------------------------
-   ✅ Saved 30 rows ➡️ C:\Users\tmf77\courses\SYSEN5381\dsai\10_data_management\fixer\output\messy_inventory_workinng.csv
+   ✅ Saved 30 rows ➡️ C:\Users\tmf77\courses\SYSEN5381\dsai\16_data_management\fixer\output\messy_inventory_workinng.csv
 
 =================================================================
 📊 Summary
@@ -114,10 +114,10 @@ python fixer_csv.py
 🔧 Tool calls executed:   36
 ✏️  Audit lines (set_cell): 28
 👷 Chunk workers used:    1
-💾 Working file:          C:\Users\tmf77\courses\SYSEN5381\dsai\10_data_management\fixer\output\messy_inventory_working.csv
-📝 Audit log:             C:\Users\tmf77\courses\SYSEN5381\dsai\10_data_management\fixer\output\fix_audit.jsonl    
+💾 Working file:          C:\Users\tmf77\courses\SYSEN5381\dsai\16_data_management\fixer\output\messy_inventory_working.csv
+📝 Audit log:             C:\Users\tmf77\courses\SYSEN5381\dsai\16_data_management\fixer\output\fix_audit.jsonl    
 =================================================================
-PS C:\Users\tmf77\courses\SYSEN5381\dsai\10_data_management\fixer> python fixer_pois.py
+PS C:\Users\tmf77\courses\SYSEN5381\dsai\16_data_management\fixer> python fixer_pois.py
 
 =================================================================
 📍 fixer_pois.py — batched POI category tools + points (OpenAI-compatible chat API)
@@ -127,9 +127,9 @@ PS C:\Users\tmf77\courses\SYSEN5381\dsai\10_data_management\fixer> python fixer_
    ✅ Packages ready.
 
 📁 Resolving fixer folder and paths ...
-   📍 FIXER_ROOT: C:\Users\tmf77\courses\SYSEN5381\dsai\10_data_management\fixer
-   📄 POIs:   C:\Users\tmf77\courses\SYSEN5381\dsai\10_data_management\fixer\data\pois_messy_raw.csv
-   💾 Output: C:\Users\tmf77\courses\SYSEN5381\dsai\10_data_management\fixer\output\pois_enriched.csv
+   📍 FIXER_ROOT: C:\Users\tmf77\courses\SYSEN5381\dsai\16_data_management\fixer
+   📄 POIs:   C:\Users\tmf77\courses\SYSEN5381\dsai\16_data_management\fixer\data\pois_messy_raw.csv
+   💾 Output: C:\Users\tmf77\courses\SYSEN5381\dsai\16_data_management\fixer\output\pois_enriched.csv
 
 🔐 Loading .env ...
    ✅ .env read from fixer folder.
@@ -184,15 +184,15 @@ PS C:\Users\tmf77\courses\SYSEN5381\dsai\10_data_management\fixer> python fixer_
       ✏️  record_poi_category poi_id=23
       ✏️  record_poi_category poi_id=24
 
-   ✅ Wrote C:\Users\tmf77\courses\SYSEN5381\dsai\10_data_management\fixer\output\pois_enriched.csv
+   ✅ Wrote C:\Users\tmf77\courses\SYSEN5381\dsai\16_data_management\fixer\output\pois_enriched.csv
 
 
 -----------------------------------------------------------------
 🎨 Step 4 — Maps (geopandas + matplotlib points)
 -----------------------------------------------------------------
 
-   💾 C:\Users\tmf77\courses\SYSEN5381\dsai\10_data_management\fixer\output\map_pois_before.png
-   💾 C:\Users\tmf77\courses\SYSEN5381\dsai\10_data_management\fixer\output\map_pois_after.png
+   💾 C:\Users\tmf77\courses\SYSEN5381\dsai\16_data_management\fixer\output\map_pois_before.png
+   💾 C:\Users\tmf77\courses\SYSEN5381\dsai\16_data_management\fixer\output\map_pois_after.png
 
 =================================================================
 📊 Summary (fixer_pois.py)
@@ -200,7 +200,7 @@ PS C:\Users\tmf77\courses\SYSEN5381\dsai\10_data_management\fixer> python fixer_
 📦 Chunks: 3 | tool calls: 19 | audit lines: 19
 ⚠️  Rows error_flag TRUE: 5 / 24
 =================================================================
-PS C:\Users\tmf77\courses\SYSEN5381\dsai\10_data_management\fixer> python fixer_spatial_context.py
+PS C:\Users\tmf77\courses\SYSEN5381\dsai\16_data_management\fixer> python fixer_spatial_context.py
 
 =================================================================
 🧭 fixer_spatial_context.py — contextual tool routing + geopandas
@@ -210,10 +210,10 @@ PS C:\Users\tmf77\courses\SYSEN5381\dsai\10_data_management\fixer> python fixer_
    ✅ Packages ready.
 
 📁 Resolving fixer folder and paths ...
-   📍 FIXER_ROOT: C:\Users\tmf77\courses\SYSEN5381\dsai\10_data_management\fixer
-   📄 Parcels: C:\Users\tmf77\courses\SYSEN5381\dsai\10_data_management\fixer\output\parcels_enriched.csv
-   📄 POIs:    C:\Users\tmf77\courses\SYSEN5381\dsai\10_data_management\fixer\output\pois_enriched.csv
-   💾 Output:  C:\Users\tmf77\courses\SYSEN5381\dsai\10_data_management\fixer\output\parcels_context_enriched.csv  
+   📍 FIXER_ROOT: C:\Users\tmf77\courses\SYSEN5381\dsai\16_data_management\fixer
+   📄 Parcels: C:\Users\tmf77\courses\SYSEN5381\dsai\16_data_management\fixer\output\parcels_enriched.csv
+   📄 POIs:    C:\Users\tmf77\courses\SYSEN5381\dsai\16_data_management\fixer\output\pois_enriched.csv
+   💾 Output:  C:\Users\tmf77\courses\SYSEN5381\dsai\16_data_management\fixer\output\parcels_context_enriched.csv  
 
 🔐 Loading .env ...
    ✅ .env read from fixer folder.
@@ -263,14 +263,14 @@ PS C:\Users\tmf77\courses\SYSEN5381\dsai\10_data_management\fixer> python fixer_
       🎯 nearest_poi parcel_id=P08 cat=transport
       🎯 nearest_poi parcel_id=P08 cat=healthcare
 
-   ✅ Wrote C:\Users\tmf77\courses\SYSEN5381\dsai\10_data_management\fixer\output\parcels_context_enriched.csv     
+   ✅ Wrote C:\Users\tmf77\courses\SYSEN5381\dsai\16_data_management\fixer\output\parcels_context_enriched.csv     
 
 
 -----------------------------------------------------------------
 🎨 Step 4 — Map (nearest transport, meters)
 -----------------------------------------------------------------
 
-   💾 C:\Users\tmf77\courses\SYSEN5381\dsai\10_data_management\fixer\output\map_parcels_context_transport.png
+   💾 C:\Users\tmf77\courses\SYSEN5381\dsai\16_data_management\fixer\output\map_parcels_context_transport.png
 
 
 =================================================================
@@ -279,4 +279,4 @@ PS C:\Users\tmf77\courses\SYSEN5381\dsai\10_data_management\fixer> python fixer_
 📦 Chunks: 1 | tool calls: 15 | audit lines: 15
 ⚠️  Rows error_flag TRUE: 0 / 8
 =================================================================
-PS C:\Users\tmf77\courses\SYSEN5381\dsai\10_data_management\fixer> 
+PS C:\Users\tmf77\courses\SYSEN5381\dsai\16_data_management\fixer> 

@@ -7,7 +7,7 @@
 # Runs 03_voice_note_to_work_order in stub mode (no Whisper, no Ollama needed),
 # reads the CSV it wrote, and prints one PASS / FAIL / SKIP line per check.
 # Run it from the top of the course repo:
-#   python3 kit/module-18/04_check.py
+#   python3 15_audio/04_check.py
 # Point KIT_DIR somewhere else if your copy of the kit lives elsewhere.
 # Exit code 0 means every check that ran passed.
 
@@ -22,7 +22,7 @@ import sys  # for this Python + the exit code
 import tempfile  # for a scratch folder
 
 KIT_DIR = os.getenv("KIT_DIR", os.path.dirname(os.path.abspath(__file__)))
-AUDIO_PATH = os.getenv("AUDIO_PATH", "06_agents/06_jfk_short.wav")
+AUDIO_PATH = os.getenv("AUDIO_PATH", "15_audio/06_jfk_short.wav")
 REQUIRED = ["asset", "location", "problem", "priority", "safety_hazard", "action_requested"]
 COLUMNS = ["recorded_at", "audio_file", "transcript"] + REQUIRED + ["status"]
 PRIORITIES = ["low", "medium", "high"]

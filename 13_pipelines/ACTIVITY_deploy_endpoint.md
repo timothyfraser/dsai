@@ -33,7 +33,7 @@ Steps:
 
 ```r
 rsconnect::deployAPI(
-  api       = "12_end",
+  api       = "13_pipelines",
   appTitle  = "traffic-model-endpoint"
 )
 ```
@@ -55,10 +55,10 @@ Files:
 
 Steps:
 
-- [ ] Run `bash 12_end/fastapi/manifestme.sh` to generate a manifest.
-- [ ] Run `bash 12_end/fastapi/deployme.sh` to deploy to Posit Connect.
-- [ ] For local testing, run `bash 12_end/fastapi/runme.sh`.
-- [ ] Smoke-test with `python 12_end/fastapi/testme.py`.
+- [ ] Run `bash 13_pipelines/fastapi/manifestme.sh` to generate a manifest.
+- [ ] Run `bash 13_pipelines/fastapi/deployme.sh` to deploy to Posit Connect.
+- [ ] For local testing, run `bash 13_pipelines/fastapi/runme.sh`.
+- [ ] Smoke-test with `python 13_pipelines/fastapi/testme.py`.
 
 ### 🧱 Stage 2: Verify your live endpoint
 

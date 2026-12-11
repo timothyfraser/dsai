@@ -144,7 +144,7 @@ For local-only development without a cloud key, run `ollama pull granite4:3b`, t
 
 ## Activities
 
-Module activities live in the parent **[`10_data_management/`](../)** folder and cover **either** Python (**this folder**) or R (**[`agentr/`](../agentr/)**). Complete in order:
+Module activities live in the parent **[`93_autonomous_agents/`](../)** folder and cover **either** Python (**this folder**) or R (**[`agentr/`](../agentr/)**). Complete in order:
 
 1. [ACTIVITY: Run the Autonomous Agent Locally](../ACTIVITY_agent_local.md) — **Python track:** use the files below; **R track:** see **[`agentr/README.md`](../agentr/README.md)**.
    - [`app/api.py`](app/api.py) — FastAPI entrypoint

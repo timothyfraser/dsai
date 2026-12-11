@@ -1,6 +1,6 @@
 ![Banner Image](../docs/images/icons.png)
 
-# README `08_function_calling`
+# README `06_function_calling`
 
 > Learn how to use function calling with LLMs to enable agents to interact with external tools and APIs. Build multi-agent systems where agents can call functions to fetch data, perform calculations, and process information.
 
@@ -8,7 +8,7 @@
 
 ## Table of Contents
 
-- [README `08_function_calling`](#readme-08_function_calling)
+- [README `06_function_calling`](#readme-06_function_calling)
   - [Table of Contents](#table-of-contents)
   - [Activities](#activities)
   - [Readings](#readings)

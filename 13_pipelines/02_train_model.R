@@ -2,8 +2,8 @@
 # Train XGBoost Model (Brussels Realtime)
 # Tim Fraser
 
-# Git bash: cd 12_end && Rscript 02_train_model.R
-# Powershell: Set-Location 12_end; Rscript 02_train_model.R
+# Git bash: cd 13_pipelines && Rscript 02_train_model.R
+# Powershell: Set-Location 13_pipelines; Rscript 02_train_model.R
 
 # Goal: Train an ML XGBoost model to predict Brussels traffic volume
 # from day of week and hour of day.

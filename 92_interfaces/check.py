@@ -11,10 +11,10 @@
 # states, a critique log with rounds, a rationale, and reduced motion.
 #
 # Run it from the top of the course repo:
-#   python3 kit/module-12/check.py ui-lab
+#   python3 92_interfaces/check.py ui-lab
 # Try it on the bundled fixture first, with no browser and no model:
-#   UI_STUB=1 python3 kit/module-12/check.py      (a finished lab: passes)
-#   UI_STUB=bad python3 kit/module-12/check.py    (a half-done lab: fails)
+#   UI_STUB=1 python3 92_interfaces/check.py      (a finished lab: passes)
+#   UI_STUB=bad python3 92_interfaces/check.py    (a half-done lab: fails)
 #
 # If you haven't already, the browser checks need Playwright for Python:
 # pip install playwright

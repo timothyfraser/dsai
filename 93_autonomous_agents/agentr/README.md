@@ -31,7 +31,7 @@ Optional: **`logs/agent.log`** when **`AGENT_LOG_FILE`** is unset (see agentpy R
 
 ## Activities
 
-Module activities live in **[`10_data_management/`](../)** and cover **either** R (**this folder**) or Python (**[`agentpy/`](../agentpy/README.md)**). Complete in order:
+Module activities live in **[`93_autonomous_agents/`](../)** and cover **either** R (**this folder**) or Python (**[`agentpy/`](../agentpy/README.md)**). Complete in order:
 
 1. [ACTIVITY: Run the Autonomous Agent Locally](../ACTIVITY_agent_local.md) — **R track:** follow Quick start above; **Python track:** see **[`agentpy/README.md`](../agentpy/README.md)**.
 2. [ACTIVITY: Deploy the Autonomous Agent](../ACTIVITY_agent_deploy.md) — **R track:** **`manifestme.R`**, **`deployme.R`**, **`testme.R`** from repo root (see [Posit Connect](#posit-connect)); **Python track:** **`agentpy/manifestme.sh`**, **`deployme.sh`**, **`testme.py`**.

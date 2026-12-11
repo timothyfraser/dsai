@@ -14,7 +14,7 @@ Train an XGBoost model using Brussels rows for one `metro_id`, then run weekly r
 
 - [ ] Open [`02_train_model.R`](02_train_model.R) or [`02_train_model.py`](02_train_model.py).
 - [ ] Confirm `METRO_ID` is set to Brussels (default `948`).
-- [ ] Run the script from `12_end/`.
+- [ ] Run the script from `13_pipelines/`.
 - [ ] Confirm `data/modelr.json` (R) or `data/modelpy.json` (Python) is created and RMSE is printed.
 
 ```

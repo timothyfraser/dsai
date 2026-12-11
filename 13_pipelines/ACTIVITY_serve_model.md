@@ -16,15 +16,15 @@ Make sure `data/modelr.json` (R) or `data/modelpy.json` (Python) exists (run the
 
 **R (Plumber):**
 ```r
-source("12_end/03_plumber.R")
-pr = plumber::plumb("12_end/03_plumber.R")
+source("13_pipelines/03_plumber.R")
+pr = plumber::plumb("13_pipelines/03_plumber.R")
 pr$run(port = 8000)
 ```
 The server starts on `http://localhost:8000`.
 
 **Python (FastAPI):**
 ```bash
-python 12_end/03_serve_model.py
+python 13_pipelines/03_serve_model.py
 ```
 The server starts on `http://localhost:8000`.
 

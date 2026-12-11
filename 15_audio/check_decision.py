@@ -11,9 +11,9 @@
 # It calls no model, so it runs anywhere.
 
 # Run from the top of the course repo:
-#   DECISION_STUB=1 python3 kit/module-18/check_decision.py      # the saved good example
-#   DECISION_STUB=bad python3 kit/module-18/check_decision.py    # the saved bad example: must fail
-#   python3 kit/module-18/check_decision.py DECISION.md          # your team's file
+#   DECISION_STUB=1 python3 15_audio/check_decision.py      # the saved good example
+#   DECISION_STUB=bad python3 15_audio/check_decision.py    # the saved bad example: must fail
+#   python3 15_audio/check_decision.py DECISION.md          # your team's file
 # Set FORM_FIELDS="a,b,c" if your form is not the work order.
 # Exits 1 if any check fails.
 

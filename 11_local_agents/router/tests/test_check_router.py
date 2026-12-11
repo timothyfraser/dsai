@@ -2,7 +2,7 @@
 # The kit's own test: the check passes the reference router and fails both broken ones
 # Course kit, module 16
 #
-# Run from kit/module-16/router:  python3 -m unittest tests.test_check_router
+# Run from 11_local_agents/router:  python3 -m unittest tests.test_check_router
 
 import os
 import subprocess

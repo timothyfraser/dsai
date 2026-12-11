@@ -2,7 +2,7 @@
 
 Example scripts for **Module 10** showing how an LLM can **directly fix tabular data** (batched **set_cell** tool calls) and **derive structured fields from short zoning prose and messy place names** (batched tool calls), with **sf** + **ggplot2** maps (R) or **geopandas** + **matplotlib** maps (Python) before and after enrichment.
 
-Hands-on write-ups: **[`ACTIVITY_fixer_csv.md`](../ACTIVITY_fixer_csv.md)** and **[`ACTIVITY_fixer_spatial.md`](../ACTIVITY_fixer_spatial.md)** (in **`10_data_management/`**).
+Hands-on write-ups: **[`ACTIVITY_fixer_csv.md`](../ACTIVITY_fixer_csv.md)** and **[`ACTIVITY_fixer_spatial.md`](../ACTIVITY_fixer_spatial.md)** (in **`16_data_management/`**).
 
 **Smoke test** (minimal chat, no tools — good for debugging HTTP 400): from repo root, **`Rscript 16_data_management/fixer/testme.R`** or **`python 16_data_management/fixer/testme.py`** (requires **`fixer/.env`** with **`GEMINI_API_KEY`**, or **`LLM_BASE_URL=http://localhost:11434/v1`** and **`LLM_MODEL=granite4:3b`** to run on your own computer; **`LLM_MODEL`** defaults to **`gemini-flash-lite-latest`** when unset).
 
@@ -33,7 +33,7 @@ Hands-on write-ups: **[`ACTIVITY_fixer_csv.md`](../ACTIVITY_fixer_csv.md)** and 
 
 **Offline tests** (chunking + patch logic + parcel WKT parse, no API):
 
-- R: `Rscript 10_data_management/fixer/tests/test_fixer_csv_helpers.R`
+- R: `Rscript 16_data_management/fixer/tests/test_fixer_csv_helpers.R`
 - Python: `python 16_data_management/fixer/tests/test_fixer_csv_helpers.py`
 
 ## Artifacts

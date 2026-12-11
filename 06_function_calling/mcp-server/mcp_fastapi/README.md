@@ -86,4 +86,4 @@ More detail: [Model Context Protocol — transports](https://modelcontextprotoco
 
 ![Footer Image](../../docs/images/icons.png)
 
-← 🏠 [Back to `08_function_calling`](../README.md)
+← 🏠 [Back to `06_function_calling`](../README.md)

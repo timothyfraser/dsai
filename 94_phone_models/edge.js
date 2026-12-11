@@ -1,5 +1,5 @@
 // edge.js: run a small language model inside the browser, on the device itself.
-// Course kit, module 10 (Module 20 imports it from here as ../module-10/edge.js).
+// Course kit, module 10 (Module 20 imports it from here as edge.js).
 // One file, no build step. The model runs on the graphics chip (WebGPU), in Google Chrome.
 // A browser with no graphics path gets one plain line telling the reader to open the page in Chrome, and no model loads.
 // The processor-only (WASM) branch below is kept so you can measure it against the graphics path; no page answers on it.

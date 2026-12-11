@@ -5,7 +5,7 @@
 //   EDGE_MODEL=light opens every page with ?model=light, so the whole check runs on the lighter route.
 //   EDGE_BROWSER=chrome (or msedge) runs your installed browser; a real-model run needs it, because the bundled headless browser has no graphics adapter.
 // Your written decision on MIN_SCORE and TIME_BUDGET_MS has its own check: node decision.mjs
-// It serves the kit folder on a local port (the engine is ../module-10/edge.js), opens the page, and runs seven checks:
+// It serves the kit folder on a local port (the engine is edge.js), opens the page, and runs seven checks:
 //   1. the page starts and reports its engine
 //   2. a question inside the notes gets an answer, with its source, within the time budget
 //   3. a question outside the notes is refused
@@ -34,7 +34,7 @@ catch (e) {
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const STUB = process.env.EDGE_STUB === "1";
 const LIGHT = process.env.EDGE_MODEL === "light";
-const KIT = path.dirname(HERE);   // serve kit/, so ../module-10/edge.js (the shared engine) resolves
+const KIT = path.dirname(HERE);   // serve kit/, so edge.js (the shared engine) resolves
 // The time budget is read from app.js, so the check tests the number you chose, not a copy of it.
 const BUDGET_MS = Number(fs.readFileSync(path.join(HERE, "app.js"), "utf8").match(/const TIME_BUDGET_MS = (\d+)/)[1]);
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".mjs": "text/javascript", ".json": "application/json" };

@@ -24,7 +24,7 @@ library(httr2) # for HTTP requests (the cloud option)
 ## 0.2 Settings ###################################
 
 # Run this script from the top of the course repo, so the audio path resolves.
-AUDIO_PATH = Sys.getenv("AUDIO_PATH", "06_agents/06_jfk.wav")
+AUDIO_PATH = Sys.getenv("AUDIO_PATH", "15_audio/06_jfk.wav")
 
 # Whisper comes in sizes: tiny, base, small, medium, large.
 # Bigger is more accurate and slower. ".en" models only know English, and are a bit better at it.
@@ -37,7 +37,7 @@ WHISPER_MODEL = Sys.getenv("WHISPER_MODEL", "base.en")
 transcribe = function(audio_path, model_size = WHISPER_MODEL) {
 
   # Testing values
-  # audio_path = "06_agents/06_jfk.wav"
+  # audio_path = "15_audio/06_jfk.wav"
   # model_size = "base.en"
 
   if (!file.exists(audio_path)) { stop(paste0("Audio file not found: ", audio_path)) }
@@ -63,7 +63,7 @@ transcribe = function(audio_path, model_size = WHISPER_MODEL) {
 
 # 2. EXAMPLE: JOHN F KENNEDY SPEECH CLIP #################################
 
-# Same clip as 06_agents/06_alms_cloud.R, Example 3.
+# Same clip as 15_audio/06_alms_cloud.R, Example 3.
 time = system.time({
   transcript = transcribe(AUDIO_PATH)
 })

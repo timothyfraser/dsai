@@ -4,9 +4,9 @@
 # Course kit, module 23
 #
 # Usage, from the top of the course repo:
-#   FINALE_STUB=1 bash kit/module-23/check.sh          # the saved example: every check passes
-#   FINALE_STUB=broken bash kit/module-23/check.sh     # a broken copy: the checks must fail
-#   bash kit/module-23/check.sh /path/to/your/repo     # your team's own repo
+#   FINALE_STUB=1 bash 19_finale/check.sh          # the saved example: every check passes
+#   FINALE_STUB=broken bash 19_finale/check.sh     # a broken copy: the checks must fail
+#   bash 19_finale/check.sh /path/to/your/repo     # your team's own repo
 
 set -euo pipefail
 START="$PWD"

@@ -11,7 +11,7 @@
 #' install.packages(c("httr2", "jsonlite"))
 #'
 #' Run it from anywhere:
-#'   Rscript kit/module-22/bucket_demo.R
+#'   Rscript 08_data_architecture/bucket_demo.R
 #'
 #' It reads two settings from the environment, never from this file:
 #'   SUPABASE_URL   your project's address

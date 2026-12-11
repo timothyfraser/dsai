@@ -29,7 +29,7 @@ library(jsonlite) # for JSON handling
 ## 0.2 Settings ###################################
 
 # Run this script from the top of the course repo, so the audio path resolves.
-AUDIO_PATH = Sys.getenv("AUDIO_PATH", "06_agents/06_jfk_short.wav")
+AUDIO_PATH = Sys.getenv("AUDIO_PATH", "15_audio/06_jfk_short.wav")
 WORK_ORDERS_CSV = Sys.getenv("WORK_ORDERS_CSV", "work_orders.csv")
 OLLAMA_URL = Sys.getenv("OLLAMA_URL", "http://localhost:11434/api/chat")
 MODEL = Sys.getenv("MODEL", "granite4:3b")

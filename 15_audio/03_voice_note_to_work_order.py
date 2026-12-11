@@ -33,7 +33,7 @@ import requests  # for HTTP requests to Ollama
 ## 0.2 Settings ###################################
 
 # Run this script from the top of the course repo, so the audio path resolves.
-AUDIO_PATH = os.getenv("AUDIO_PATH", "06_agents/06_jfk_short.wav")
+AUDIO_PATH = os.getenv("AUDIO_PATH", "15_audio/06_jfk_short.wav")
 WORK_ORDERS_CSV = os.getenv("WORK_ORDERS_CSV", "work_orders.csv")
 OLLAMA_URL = os.getenv("OLLAMA_URL", "http://localhost:11434/api/chat")
 MODEL = os.getenv("MODEL", "granite4:3b")

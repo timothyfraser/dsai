@@ -27,7 +27,7 @@ import sys  # for the exit code
 import tempfile  # for a scratch folder, so the check never touches your own CSV
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-IMAGE = os.environ.get("CHECK_IMAGE", "06_agents/05_coffeeshop_small.jpg")
+IMAGE = os.environ.get("CHECK_IMAGE", "14_vision/05_coffeeshop_small.jpg")
 SCHEMA_PATH = os.environ.get("RECORD_SCHEMA", os.path.join(HERE, "record_schema.json"))
 
 with open(SCHEMA_PATH, encoding="utf-8") as f:

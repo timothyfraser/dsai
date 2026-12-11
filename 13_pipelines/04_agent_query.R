@@ -11,7 +11,7 @@ library(jsonlite)
 
 # 1. CONFIG ###################################
 
-if (file.exists("12_end/.env")) readRenviron("12_end/.env")
+if (file.exists("13_pipelines/.env")) readRenviron("13_pipelines/.env")
 
 ENDPOINT_URL = trimws(Sys.getenv("API_PUBLIC_URL", unset = "http://localhost:8000"))
 ENDPOINT_URL = sub("/$", "", ENDPOINT_URL)

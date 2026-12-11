@@ -13,7 +13,7 @@
 # pip install supabase
 #
 # Run it from anywhere:
-#   python3 kit/module-22/bucket_demo.py
+#   python3 08_data_architecture/bucket_demo.py
 #
 # It reads two settings from the environment, never from this file:
 #   SUPABASE_URL   your project's address

@@ -14,7 +14,7 @@ Run the Brussels ingestion script locally, then schedule it with GitHub Actions.
 
 - [ ] Open [`01_ingest_traffic.R`](01_ingest_traffic.R) or [`01_ingest_traffic.py`](01_ingest_traffic.py).
 - [ ] Confirm `METRO_ID` is set to Brussels (default `948`).
-- [ ] Run the script from inside `12_end/`.
+- [ ] Run the script from inside `13_pipelines/`.
 - [ ] Confirm `13_pipelines/data/traffic.db` has rows in `traffic` for your `metro_id`.
 
 ```r

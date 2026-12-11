@@ -8,7 +8,7 @@ library(xgboost)
 library(jsonlite)
 
 # Build a short list of candidate model locations so the API works
-# whether it is launched from repo root or from inside 12_end.
+# whether it is launched from repo root or from inside 13_pipelines.
 model_candidates = c(
   "data/modelr.json",
   "13_pipelines/data/modelr.json",

@@ -76,7 +76,7 @@ def resolves(ref):
     return bool(target) and (REPO / target).exists()
 
 if not REPO.is_dir():
-    print(f"FAIL  no folder at {REPO}. Run from kit/module-23, or pass your repo's path.")
+    print(f"FAIL  no folder at {REPO}. Run from 19_finale, or pass your repo's path.")
     sys.exit(1)
 print(f"Checking {REPO.name}/")
 

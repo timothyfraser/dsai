@@ -3,7 +3,7 @@
 //   1. Find the best matching note first. If nothing matches well, refuse without asking the model.
 //   2. The model must reply with JSON: {"answer": "...", "source": "<note id>"}.
 //   3. The answer must arrive within the time budget, or the page says it ran out of time.
-import { graphicsPath, stubMode, memoryMB, chosenModel, showRoute, CHROME_LINE } from "../module-10/edge.js";   // engine helpers, shared with Module 10
+import { graphicsPath, stubMode, memoryMB, chosenModel, showRoute, CHROME_LINE } from "edge.js";   // engine helpers, shared with Module 10
 import { bestNote } from "./match.js";                         // the note matcher, shared with refusal.mjs
 
 // The two numbers that decide when the assistant gives up and when it refuses. TIME_BUDGET_MS comes
@@ -47,7 +47,7 @@ function startWorker() {
   return new Promise((resolve, reject) => {
     // The worker file sits outside this page's service worker scope, so a plain Worker could not load it offline.
     // A tiny blob worker that imports it is controlled like the page, so the saved copies serve it.
-    const src = 'import "' + new URL("../module-10/worker.js", import.meta.url).href + '";';
+    const src = 'import "' + new URL("worker.js", import.meta.url).href + '";';
     worker = new Worker(URL.createObjectURL(new Blob([src], { type: "text/javascript" })), { type: "module" });
     worker.onmessage = ({ data: m }) => {
       if (m.type === "status") say(m.text);
