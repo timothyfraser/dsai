@@ -20,7 +20,7 @@ from pathlib import Path
 
 # Set working directory to this script's folder.
 # This makes relative imports and file paths consistent.
-os.chdir("C:/Users/tmf77/courses/SYSEN5381/dsai/06_agents")
+os.chdir("C:/Users/tmf77/courses/SYSEN5381/dsai/05_agents")
 
 ## 0.2 Load Functions #################################
 

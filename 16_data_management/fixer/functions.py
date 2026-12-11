@@ -16,7 +16,7 @@ import pandas as pd
 
 
 def resolve_fixer_root() -> Path:
-    """Match testme.R: FIXER_ROOT env, else cwd if helpers exist, else cwd/10_data_management/fixer."""
+    """Match testme.R: FIXER_ROOT env, else cwd if helpers exist, else cwd/16_data_management/fixer."""
     r = os.environ.get("FIXER_ROOT", "").strip()
     if r and Path(r).is_dir():
         return Path(r).resolve()

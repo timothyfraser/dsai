@@ -68,7 +68,7 @@ install.packages("DT")
 
 ```bash
 # From the project root
-./04_deployment/login/shinyr_supabase/testme.sh
+./07_deployment/login/shinyr_supabase/testme.sh
 
 # Or directly
 cd 07_deployment/login/shinyr_supabase

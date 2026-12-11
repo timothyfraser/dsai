@@ -26,10 +26,10 @@ python -m shiny run app.py
 
 ```bash
 # From the project root
-./04_deployment/positconnectcloud/shinypyauth/testme.sh
+./07_deployment/login/shinypy_password/testme.sh
 
 # Or directly
-cd 07_deployment/positconnectcloud/shinypyauth
+cd 07_deployment/login/shinypy_password
 python -m shiny run app.py --host 0.0.0.0 --port 8000
 ```
 
@@ -37,7 +37,7 @@ python -m shiny run app.py --host 0.0.0.0 --port 8000
 
 1. Generate the manifest:
 ```bash
-cd 07_deployment/positconnectcloud/shinypyauth
+cd 07_deployment/login/shinypy_password
 ./manifestme.sh
 ```
 
