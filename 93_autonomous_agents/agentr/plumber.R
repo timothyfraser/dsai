@@ -280,7 +280,7 @@ enhance_openapi_spec = function(spec) {
     "Teaching API for a **disaster situational brief agent**: short, structured open-source summaries aimed at",
     "**coordination / resilience** audiences (e.g. morning-style snapshots of a named incident and follow-up questions).",
     "",
-    "> Built for **Cornell SYSEN 5381** — [**Module 10 (Data Management)**](https://github.com/timothyfraser/dsai/tree/main/93_autonomous_agents).",
+    "> Built for **Cornell SYSEN 5381** — [**Autonomous agents**](https://github.com/timothyfraser/dsai/tree/v2027/93_autonomous_agents).",
     "> <br>Author: Tim Fraser <tmf77@cornell.edu>",
     "> <br>GitHub: [@timothyfraser](https://github.com/timothyfraser)",
     "",
