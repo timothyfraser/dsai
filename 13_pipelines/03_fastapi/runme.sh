@@ -1,7 +1,7 @@
 #!/bin/bash
 # runme.sh
 # Run FastAPI app locally with uvicorn.
-# Run from anywhere: bash 13_pipelines/fastapi/runme.sh
+# Run from anywhere: bash 13_pipelines/03_fastapi/runme.sh
 
 set -euo pipefail
 DIR="$(cd "$(dirname "$0")" && pwd)"

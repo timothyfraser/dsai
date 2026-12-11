@@ -16,15 +16,15 @@ Make sure `data/modelr.json` (R) or `data/modelpy.json` (Python) exists (run the
 
 **R (Plumber):**
 ```r
-source("13_pipelines/03_plumber.R")
-pr = plumber::plumb("13_pipelines/03_plumber.R")
+source("13_pipelines/03_plumber/plumber.R")
+pr = plumber::plumb("13_pipelines/03_plumber/plumber.R")
 pr$run(port = 8000)
 ```
 The server starts on `http://localhost:8000`.
 
 **Python (FastAPI):**
 ```bash
-python 13_pipelines/03_serve_model.py
+bash 13_pipelines/03_fastapi/runme.sh
 ```
 The server starts on `http://localhost:8000`.
 
@@ -41,8 +41,9 @@ curl "http://localhost:8000/predict?day_of_week=1&hour_of_day=8"
 
 Expected response:
 ```json
-{"predicted_vehicle_count": 1423.7}
+{"predicted_vehicle_count": 17.7, "standard_error": 10.728, "standard_error_method": "Residual SD on held-out test split by day_of_week/hour_of_day; fallback to test RMSE."}
 ```
+Plumber returns the same fields with each value in a one-item list, like `[17.5]`, and the numbers can differ a little after retraining.
 
 ### 🧱 Stage 2: Test with R or Python
 
