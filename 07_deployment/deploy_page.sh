@@ -48,6 +48,6 @@ VITE_API_URL="$API_URL" npm run build -- --base=./
 
 rsconnect deploy html --server "$CONNECT_SERVER" --api-key "$CONNECT_API_KEY" --app-id "$PAGE_GUID" dist/
 
-# Green is not live: a page counts as deployed when check.sh says it loads
-# and names its API, not when the command above finishes.
-echo "Now run: PAGE_URL=<the page address> API_URL=$API_URL bash check.sh"
+# Green is not live: a page counts as deployed when it loads in a private window
+# and shows an answer from its API, not when the command above finishes.
+echo "Now open the page in a private window. It should load and show an answer from $API_URL"

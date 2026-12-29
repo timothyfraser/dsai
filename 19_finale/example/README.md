@@ -1,6 +1,6 @@
 # Street Count
 
-An example team repo for the Finale lab's checks: a traffic forecast for a city mobility planner.
+An example team repo: a traffic forecast for a city mobility planner.
 
 ## What it is
 Ask for a street counter, a day and an hour; get the expected count, and a warning when it should not be trusted.

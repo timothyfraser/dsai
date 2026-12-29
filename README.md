@@ -107,11 +107,11 @@ The course book is live at [https://teach.systems-apps.com/dsai/](https://teach.
 
 Each chapter folder holds the small scripts, check scripts and example files written for that chapter of the course book. The chapter page in the book prints them in full and tells you where to save them. If you cloned this repository, they are already here.
 
-- **A check script** (`check.sh`, `check.py` or `check.mjs`). It runs the chapter's lab or practice checks and prints one line for each, starting with `PASS` or `FAIL`.
-- **A stub mode.** Most check scripts read an environment variable such as `API_STUB=1`, `LLM_STUB=1` or `EDGE_STUB=1`. With it set, the script checks a small example built in, instead of your own work, so you can see every check pass before you start. Where a script also accepts `=bad`, it checks an example broken on purpose, so you can see a failure.
+- **A check script**, in some chapters (`check.sh`, or a `check*.py`). It runs the chapter's practice checks and prints one line for each, starting with `PASS` or `FAIL`.
+- **A stub mode.** Most check scripts read an environment variable such as `AGENT_STUB=1`, `DECISION_STUB=1` or `VV_STUB=1`. With it set, the script checks a small example built in, instead of your own work, so you can see every check pass before you start. Where a script also accepts `=bad`, it checks an example broken on purpose, so you can see a failure.
 - **Example files** the chapter's steps use: sample data, a toy project, or a fixture folder.
 
-Every file starts with a comment that names its chapter. Read that comment and the chapter page before you run anything. A chapter whose folder holds only a decision check has no run-it-yourself lab script; the check reads your `DECISION.md`.
+Every file starts with a comment that names its chapter. Read that comment and the chapter page before you run anything. A decision check reads your `DECISION.md`.
 
 The starter projects for a React page over an API are in [`.claude/scaffolds/react-api/`](.claude/scaffolds/react-api/). The starter for your first MCP server is in [`06_function_calling/mcp-server/`](06_function_calling/mcp-server/).
 

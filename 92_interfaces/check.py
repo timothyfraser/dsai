@@ -1,5 +1,5 @@
 # check.py
-# The nine checks for the Module 12 lab: make an ugly app fabulous
+# Nine checks on the evidence that an interface is good
 # Course kit, module 12
 #
 # Topic: Interfaces, judged
@@ -13,8 +13,8 @@
 # Run it from the top of the course repo:
 #   python3 92_interfaces/check.py ui-lab
 # Try it on the bundled fixture first, with no browser and no model:
-#   UI_STUB=1 python3 92_interfaces/check.py      (a finished lab: passes)
-#   UI_STUB=bad python3 92_interfaces/check.py    (a half-done lab: fails)
+#   UI_STUB=1 python3 92_interfaces/check.py      (a finished page folder: passes)
+#   UI_STUB=bad python3 92_interfaces/check.py    (a half-done one: fails)
 #
 # If you haven't already, the browser checks need Playwright for Python:
 # pip install playwright

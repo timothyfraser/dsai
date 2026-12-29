@@ -17,10 +17,10 @@ const params = new URLSearchParams(location.search);
 
 // Put your team's API address here (the /ask endpoint you deployed in Module 4).
 // It must accept POST with {"question": "..."} and reply {"answer": "...", "source": "..."}.
-// ?api=... in the page address overrides it, which is how check.mjs points the page at a fake API.
+// ?api=... in the page address overrides it, which is how a test points the page at a fake API.
 const API_URL = params.get("api") || "https://your-team-api.example.org/ask";
 
-// The hybrid rule is data, not code, so a reviewer can read it and check.mjs can test it.
+// The hybrid rule is data, not code, so a reviewer can read it and a script can test it.
 const RULES = await (await fetch("./rules.json")).json();
 
 // How long to wait for the server before giving up on it, in milliseconds.

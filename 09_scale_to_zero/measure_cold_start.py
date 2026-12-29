@@ -8,9 +8,9 @@
 # A host that scales to zero stops your API after an idle timeout. This script waits
 # longer than that, sends one request and times it (a cold trial), then sends a run of
 # requests back to back and times those (warm). It repeats the cold trial, then writes
-# everything to measurements.json for cost_estimate.py and the lab's checks.
+# everything to measurements.json for cost_estimate.py to read.
 #
-# Run it from your lab folder:
+# Run it from the folder where you keep your measurements:
 #   API_URL=https://connect.example.com/content/abc python3 measure_cold_start.py
 # No server handy? Set M21_STUB=1 and it measures stub_host.py, a pretend host, instead.
 #   M21_STUB=1 python3 measure_cold_start.py

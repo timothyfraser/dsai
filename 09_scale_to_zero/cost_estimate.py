@@ -8,9 +8,9 @@
 # It reads measurements.json (what you measured) and prices.json (what the vendor pages
 # say, each with its URL and the day you read it) and writes cost.json. It types no
 # number of its own: run it twice on the same two files and cost.json is byte for byte
-# the same, which is how the lab's check C7 knows nobody edited a figure by hand.
+# the same, which is how a reviewer knows nobody edited a figure by hand.
 #
-# Run it from your lab folder:
+# Run it from the folder that holds those two files:
 #   python3 cost_estimate.py
 #
 # Uses only the Python standard library.
