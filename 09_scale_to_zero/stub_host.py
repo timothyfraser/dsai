@@ -6,10 +6,10 @@
 #
 # This is a tiny API that behaves like a scale-to-zero host. After IDLE_TIMEOUT_S seconds
 # with no request, it "stops the process": the next request pays COLD_MS of start-up,
-# the way a real host pays for booting Python and loading a model. It has the routes the
-# lab asks for: /health, /predict, /predict_cached and /jobs.
+# the way a real host pays for booting Python and loading a model. It has four
+# routes: /health, /predict, /predict_cached and /jobs.
 #
-# It is a fixture for practice and for check.py. Numbers measured against it describe the
+# It is a fixture for practice. Numbers measured against it describe the
 # stub, not any real host.
 #   python3 stub_host.py --port 8765
 #   STUB_BROKEN=1 python3 stub_host.py --port 8765   # health with no version, jobs not idempotent

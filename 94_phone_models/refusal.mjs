@@ -19,7 +19,7 @@ const notes = load("notes.json").notes;
 const { in_scope = [], out_of_scope = [] } = load("questions.json");
 const current = Number(fs.readFileSync(path.join(HERE, "app.js"), "utf8").match(/const MIN_SCORE = (\d+)/)[1]);
 
-// The share as a whole percent, the form decision.mjs looks for in DECISION.md.
+// The share as a whole percent.
 const pct = (k, n) => (n ? Math.round((100 * k) / n) : 0) + "%";
 
 export function rates(minScore, notesList = notes, inS = in_scope, outS = out_of_scope) {

@@ -38,7 +38,7 @@ elif STUB == "bad":
 else:
     PATH = Path(sys.argv[1] if len(sys.argv) > 1 else "DECISION.md")
 
-# The four sections the lab asks for, by their headings.
+# The four sections the activity asks for, by their headings.
 SECTIONS = ["Source", "Alternatives", "Reason", "Evidence"]
 # The criteria the module's table compares. A reason names at least two.
 CRITERIA = ("authentication", "key", "rate limit", "format", "json", "licence", "license", "terms", "reliab", "updated", "update")
